@@ -21,7 +21,10 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "lint": "eslint src --max-warnings=0",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun"
   },
   "eslintConfig": {
     "extends": [
@@ -42,7 +45,10 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
+    "gh-pages": "^6.3.0",
+    "serve": "^14.2.8"
   },
   "homepage": "https://navneetkishan.me"
 }
