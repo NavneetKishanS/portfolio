@@ -245,17 +245,8 @@
 
 .image-area img.active {
   opacity: 1;
-  animation: about-kenburns 6s ease-out forwards;
 }
 
-@keyframes about-kenburns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
 
 /* Caption + gallery dots overlay */
 .caption {

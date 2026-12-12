@@ -1,46 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import { FaPause, FaPlay, FaArrowRight, FaGithub } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { FaArrowRight, FaGithub } from "react-icons/fa";
 import projects from "../data/projects";
 import "./Projects.css";
 
-const prefersReducedMotion =
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const AUTOPLAY_PX_PER_FRAME = 1; // ~60px/s at 60fps, matches the old marquee's pace
-
 function ProjectCard({ proj }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 25 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), { stiffness: 300, damping: 25 });
-
-  const handleMouseMove = (e) => {
-    if (prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
   return (
-    <motion.div
-      className="project-card"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={
-        prefersReducedMotion
-          ? undefined
-          : { rotateX, rotateY, transformPerspective: 800 }
-      }
-      whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-    >
+    <div className="project-card">
       {/* Sibling to the card link (not nested inside it) -- an <a> inside
           another <a> is invalid HTML and browsers will auto-close the
           outer link early, breaking navigation for anything after it. */}
@@ -95,95 +62,49 @@ function ProjectCard({ proj }) {
           </span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Projects() {
   const scrollerRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
-
-  const cardStep = () => {
-    const el = scrollerRef.current;
-    const card = el?.querySelector(".project-card");
-    return card ? card.getBoundingClientRect().width + 16 : 320;
-  };
+  const reduce =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const scrollByCard = (direction) => {
     const el = scrollerRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * cardStep(), behavior: prefersReducedMotion ? "auto" : "smooth" });
+    const card = el.querySelector(".project-card");
+    const step = card ? card.getBoundingClientRect().width + 16 : 320;
+    el.scrollBy({ left: direction * step, behavior: reduce ? "auto" : "smooth" });
   };
-
-  // Autoplay: continuous drift (like the old CSS marquee), not a periodic
-  // jump — a discrete "jump one card every few seconds" reads as "stopped"
-  // most of the time since nothing moves between jumps. The list is
-  // rendered twice so scrollLeft can wrap by exactly one full set width
-  // without a visible cut (the content after the wrap point is identical).
-  // Still pausable via hover or the explicit toggle -- unlike the old
-  // marquee, touch users (no hover) can actually stop it via the toggle.
-  useEffect(() => {
-    if (!isPlaying || isHovered) return;
-
-    const el = scrollerRef.current;
-    if (!el) return;
-
-    const setWidth = el.scrollWidth / 2;
-    let rafId;
-
-    const tick = () => {
-      if (el.scrollLeft >= setWidth) {
-        el.scrollLeft -= setWidth;
-      } else {
-        el.scrollLeft += AUTOPLAY_PX_PER_FRAME;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [isPlaying, isHovered]);
 
   return (
     <section id="projects" className="projects-section">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <h2 className="section-title">
-          Projects
-        </h2>
+        <h2 className="section-title">Projects</h2>
 
+        {/* Phones/tablets: swipeable carousel with these buttons. Desktop shows a grid. */}
         <div className="projects-controls">
           <button type="button" aria-label="Previous project" onClick={() => scrollByCard(-1)}>
             &lsaquo;
-          </button>
-          <button
-            type="button"
-            aria-label={isPlaying ? "Pause autoplay" : "Play autoplay"}
-            aria-pressed={isPlaying}
-            onClick={() => setIsPlaying((p) => !p)}
-          >
-            {isPlaying ? <FaPause /> : <FaPlay />}
           </button>
           <button type="button" aria-label="Next project" onClick={() => scrollByCard(1)}>
             &rsaquo;
           </button>
         </div>
 
-        <div
-          className="projects-scroll-wrapper"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
+        <div className="projects-scroll-wrapper">
           <div className="projects-scroll" ref={scrollerRef}>
-            {[...projects, ...projects].map((proj, index) => {
-              if (!proj || !proj.title) return null;
-              return <ProjectCard proj={proj} key={index} />;
-            })}
+            {projects.map((proj) =>
+              proj && proj.title ? <ProjectCard proj={proj} key={proj.slug || proj.id || proj.title} /> : null
+            )}
           </div>
         </div>
       </motion.div>

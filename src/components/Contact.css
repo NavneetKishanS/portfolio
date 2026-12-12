@@ -145,3 +145,9 @@
   align-items: center;
   justify-content: center;
 }
+
+.contact-social:focus-visible,
+.hero-icons-vertical a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

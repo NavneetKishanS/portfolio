@@ -34,30 +34,24 @@ export default function Contact() {
         </div>
 
         <div className="contact-links">
-          <motion.a
+          <a
             href="https://github.com/NavneetKishanS"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-social"
             aria-label="GitHub"
-            whileHover={{ scale: 1.15, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 12 }}
           >
             <FaGithub />
-          </motion.a>
-          <motion.a
+          </a>
+          <a
             href="https://linkedin.com/in/navneet-kishan-s"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-social"
             aria-label="LinkedIn"
-            whileHover={{ scale: 1.15, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 12 }}
           >
             <FaLinkedin />
-          </motion.a>
+          </a>
         </div>
       </motion.div>
     </section>

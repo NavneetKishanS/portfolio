@@ -329,3 +329,12 @@
     gap: 0.5rem;
   }
 }
+
+.hero-icons-vertical img {
+  opacity: 0.75;
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+}
+.hero-icons-vertical a:hover img,
+.hero-icons-vertical a:focus-visible img {
+  opacity: 1;
+}

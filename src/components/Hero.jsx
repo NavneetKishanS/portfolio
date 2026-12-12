@@ -118,21 +118,18 @@ export default function Hero() {
               label: "ResearchGate",
             },
           ].map(({ href, icon, label }) => (
-            <motion.a
+            <a
               key={icon}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.18, rotate: -4 }}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 12 }}
             >
               <img
                 src={`https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/${icon}.svg`}
                 alt={label}
               />
-            </motion.a>
+            </a>
           ))}
         </motion.div>
       </motion.div>

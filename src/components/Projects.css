@@ -81,6 +81,7 @@
   display: flex;
   gap: 1rem;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   padding: 4px 0 12px;
   scrollbar-width: none;
 }
@@ -100,8 +101,9 @@
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   width: 320px;
-  min-height: 540px;
+  min-height: 500px;
   flex-shrink: 0;
+  scroll-snap-align: start;
   transition:
     box-shadow 0.3s ease,
     border-color 0.3s ease,
@@ -196,9 +198,6 @@
   transform: translateY(0);
 }
 
-.project-card:hover .project-thumbnail {
-  transform: scale(1.02);
-}
 
 .project-card-content {
   flex: 1;
@@ -323,5 +322,39 @@
   /* Hover-only overlay is unreachable on touch */
   .project-thumbnail-overlay {
     display: none;
+  }
+}
+
+/* Desktop: show every project at once instead of a carousel */
+@media (min-width: 1025px) {
+  .projects-controls {
+    display: none;
+  }
+
+  .projects-scroll-wrapper {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .projects-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+    padding: 4px 0 0;
+  }
+
+  .project-card {
+    width: auto;
+    min-height: 0;
+  }
+}
+
+@media (hover: hover) {
+  .project-card {
+    transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
   }
 }
