@@ -16,12 +16,9 @@
   --color-text: #14161a;
   --color-text-muted: #565b66;
   --color-border: #e6e8ec;
-  --color-accent: #007bff;
-  --color-accent-soft: rgba(0, 123, 255, 0.12);
+  --color-accent: #0a5fc4; /* 6.1:1 on white, AA for text and white-on-accent buttons */
+  --color-accent-soft: rgba(10, 95, 196, 0.1);
   --color-accent-contrast: #ffffff;
-  --color-accent-2: #7c5cff;
-  --color-accent-3: #22d3ee;
-  --ambient-opacity: 0.16;
 
   /* Page gutter: horizontal breathing room around full-width cards */
   --gutter: 20px;
@@ -48,9 +45,6 @@
   --color-accent: #00bfff;
   --color-accent-soft: rgba(0, 191, 255, 0.15);
   --color-accent-contrast: #06121c;
-  --color-accent-2: #8b7bff;
-  --color-accent-3: #00bfa6;
-  --ambient-opacity: 0.2;
 
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);

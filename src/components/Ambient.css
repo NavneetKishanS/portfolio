@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   z-index: 100;
   pointer-events: none;
 }
@@ -12,73 +12,5 @@
   height: 100%;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
-}
-
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.ambient-blob {
-  position: absolute;
-  width: 60vmax;
-  height: 60vmax;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: var(--ambient-opacity);
-  will-change: transform;
-}
-
-.blob-a {
-  top: -25vmax;
-  left: -15vmax;
   background: var(--color-accent);
-  animation: drift-a 28s ease-in-out infinite alternate;
-}
-
-.blob-b {
-  top: 20vmax;
-  right: -25vmax;
-  background: var(--color-accent-2);
-  animation: drift-b 34s ease-in-out infinite alternate;
-}
-
-.blob-c {
-  bottom: -30vmax;
-  left: 10vmax;
-  background: var(--color-accent-3);
-  animation: drift-a 40s ease-in-out infinite alternate-reverse;
-}
-
-/* Faint dot grid, masked so it fades out toward the bottom */
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
-}
-
-@keyframes drift-a {
-  to {
-    transform: translate(10vmax, 8vmax) scale(1.15);
-  }
-}
-
-@keyframes drift-b {
-  to {
-    transform: translate(-12vmax, -6vmax) scale(0.9);
-  }
-}
-
-@media (max-width: 768px) {
-  .ambient-blob {
-    filter: blur(60px);
-  }
 }

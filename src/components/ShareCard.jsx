@@ -39,18 +39,36 @@ export default function ShareCard() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const closeRef = useRef(null);
+  const modalRef = useRef(null);
+  const triggerRef = useRef(null);
   const canShare = typeof navigator !== "undefined" && !!navigator.share;
 
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onKey = (e) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab" || !modalRef.current) return;
+      // Keep keyboard focus inside the dialog while it is open
+      const nodes = modalRef.current.querySelectorAll("button:not([disabled])");
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      triggerRef.current?.focus();
     };
   }, [open]);
 
@@ -74,6 +92,7 @@ export default function ShareCard() {
       <button
         type="button"
         className="share-fab"
+        ref={triggerRef}
         onClick={() => setOpen(true)}
         aria-label="Share portfolio: QR code and contact card"
       >
@@ -92,6 +111,7 @@ export default function ShareCard() {
           >
             <motion.div
               className="share-modal"
+              ref={modalRef}
               role="dialog"
               aria-modal="true"
               aria-label="Share this portfolio"

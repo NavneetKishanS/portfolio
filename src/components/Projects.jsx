@@ -154,7 +154,6 @@ export default function Projects() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <h2 className="section-title">
-          <span className="eyebrow">03 / projects</span>
           Projects
         </h2>
 

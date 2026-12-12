@@ -158,10 +158,10 @@
 
   .navbar-center a {
     flex: 0 0 auto;
-    font-size: 0.86rem;
-    padding: 8px 12px;
+    font-size: 0.875rem;
+    padding: 8px 14px;
     border-radius: 999px;
-    min-height: 36px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
   }

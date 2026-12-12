@@ -7,7 +7,6 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section">
       <h2 className="section-title">
-        <span className="eyebrow">04 / contact</span>
         Contact
       </h2>
 

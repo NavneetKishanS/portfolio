@@ -61,8 +61,7 @@ export default function Hero() {
         {/* Text */}
         <div className="hero-text">
           <motion.p className="hero-status" variants={item}>
-            <span className="status-dot" aria-hidden="true" />
-            Erlangen, Germany &middot; MSc @ FAU
+            Erlangen, Germany
           </motion.p>
           <motion.p className="intro" variants={item}>
             Hello, I'm

@@ -7,7 +7,6 @@ export default function Education() {
   return (
     <section id="education" className="education-section">
       <h2 className="section-title">
-        <span className="eyebrow">02 / education</span>
         Education
       </h2>
       <div className="education-list">

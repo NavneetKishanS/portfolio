@@ -2,25 +2,3 @@
   box-sizing: border-box;
 }
 
-/* Section eyebrow labels ("01 / experience") shared by all section titles */
-.eyebrow {
-  display: block;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  margin-right: 10px;
-  vertical-align: middle;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
-}

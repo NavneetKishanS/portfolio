@@ -1,10 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import "./Ambient.css";
 
-/**
- * Page-level atmosphere: soft drifting colour blobs plus a thin scroll
- * progress bar. Purely decorative (aria-hidden) and pointer-events: none.
- */
+/** Thin reading-progress indicator. Decorative, so hidden from assistive tech. */
 export default function Ambient() {
   const barRef = useRef(null);
 
@@ -30,16 +27,8 @@ export default function Ambient() {
   }, []);
 
   return (
-    <>
-      <div className="scroll-progress" aria-hidden="true">
-        <div className="scroll-progress-bar" ref={barRef} />
-      </div>
-      <div className="ambient" aria-hidden="true">
-        <span className="ambient-blob blob-a" />
-        <span className="ambient-blob blob-b" />
-        <span className="ambient-blob blob-c" />
-        <span className="ambient-grid" />
-      </div>
-    </>
+    <div className="scroll-progress" aria-hidden="true">
+      <div className="scroll-progress-bar" ref={barRef} />
+    </div>
   );
 }

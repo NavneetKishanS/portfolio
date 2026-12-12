@@ -44,7 +44,10 @@
     gap: 24px;
   }
   .site-footer a {
-    padding: 6px 2px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
   }
 }
 

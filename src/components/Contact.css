@@ -133,3 +133,15 @@
     padding: 10px;
   }
 }
+
+.contact-item a {
+  display: inline-block;
+  padding: 13px 4px;
+}
+
+.contact-social {
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}

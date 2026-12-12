@@ -8,7 +8,6 @@ const Experience = () => {
   return (
     <section className="experience-section" id="experience">
       <h2>
-        <span className="eyebrow">01 / experience</span>
         Work Experience
       </h2>
       <div className="timeline-container">

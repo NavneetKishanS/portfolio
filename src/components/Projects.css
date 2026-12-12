@@ -313,6 +313,13 @@
     height: 170px;
   }
 
+  .project-github-badge {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+  }
+
   /* Hover-only overlay is unreachable on touch */
   .project-thumbnail-overlay {
     display: none;

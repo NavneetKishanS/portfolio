@@ -81,7 +81,7 @@
   flex: 1;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.3px;
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -112,7 +112,7 @@
 
 .terminal-toggle-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2px;
   white-space: nowrap;
   opacity: 0;
@@ -361,8 +361,8 @@
   }
 
   .terminal-toggle {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     justify-content: center;
   }
@@ -376,15 +376,33 @@
     font-size: 0.85rem;
   }
 
-  .gallery-dot {
-    /* Larger touch target without a bigger visual dot */
-    position: relative;
-    width: 8px;
-    height: 8px;
+  /* 24px hit area around an 8px dot (WCAG 2.2 target size) */
+  .gallery-dots {
+    gap: 0;
   }
-  .gallery-dot::after {
+  .gallery-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    background: transparent !important;
+    transform: none !important;
+  }
+  .gallery-dot::before {
     content: "";
     position: absolute;
-    inset: -8px -3px;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+  }
+  [data-theme="dark"] .gallery-dot::before {
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .gallery-dot.active::before {
+    background: var(--color-accent);
+    transform: scale(1.3);
   }
 }
