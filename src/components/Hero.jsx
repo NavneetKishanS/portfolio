@@ -61,10 +61,7 @@ export default function Hero() {
         {/* Text */}
         <div className="hero-text">
           <motion.p className="intro" variants={item}>
-            Hi there,
-          </motion.p>
-          <motion.p className="intro" variants={item}>
-            I'm
+            Hello, I'm
           </motion.p>
           <motion.h1 variants={item}>
             <strong>Navneet Kishan Srinivasan</strong>
@@ -73,6 +70,10 @@ export default function Hero() {
             <span className="typed-text">{text}</span>
             {!prefersReducedMotion && <span className="cursor" />}
           </motion.p>
+          <motion.p className="hero-summary" variants={item}>
+            MSc Data Science student at FAU Erlangen-Nürnberg, working on machine
+            learning for medical imaging and secure healthcare software.
+          </motion.p>
           <motion.div className="hero-buttons" variants={item}>
             <a
               className="primary"
@@ -80,9 +81,18 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Resume/CV
+              LinkedIn
             </a>
-            <a className="secondary" href="#contact">
+            <a
+              className="secondary"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({
+                  behavior: prefersReducedMotion ? "auto" : "smooth",
+                });
+              }}
+            >
               Contact
             </a>
           </motion.div>

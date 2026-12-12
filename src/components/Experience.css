@@ -4,7 +4,7 @@
   padding: 60px 20px;
   font-family: var(--font-primary);
   border-radius: var(--radius-lg);
-  max-width: 1100px; /* ✅ consistent width with other sections */
+  max-width: 1240px; /* ✅ consistent width with other sections */
   margin: 0 auto 60px auto; /* center horizontally + spacing below */
   box-shadow: var(--shadow-sm);
   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
@@ -23,7 +23,7 @@
 /* === Timeline Container === */
 .timeline-container {
   position: relative;
-  max-width: 1040px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -52,7 +52,7 @@
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
-  margin-bottom: 50px;
+  margin-bottom: 32px;
   transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
   z-index: 1;
 }
@@ -60,7 +60,7 @@
 .timeline-item:hover {
   box-shadow: var(--shadow-glow);
   border-color: transparent;
-  transform: translateY(-5px) scale(1.02);
+  transform: translateY(-3px);
 }
 
 /* Alignment — logo stays nearest the timeline spine, but body copy is
@@ -78,24 +78,25 @@
 
 /* === Logo === */
 .timeline-logo img {
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
-  margin: 0 16px;
+  margin: 0 14px;
   flex-shrink: 0;
-  border-radius: 10px;
-  background: var(--color-surface);
-  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  padding: 12px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
   transition: background 0.3s ease, transform 0.3s ease;
 }
 
-.timeline-item:hover .timeline-logo img {
-  transform: scale(1.05);
-}
+
 
 /* === Content === */
 .timeline-content {
-  max-width: 400px;
+  flex: 1;
+  min-width: 0;
   text-align: left;
 }
 .timeline-date {
@@ -153,9 +154,9 @@
 .timeline-desc li {
   position: relative;
   padding-left: 16px;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-family: var(--font-primary);
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--color-text-muted);
   transition: color 0.3s ease;
 }
@@ -173,9 +174,18 @@
   .timeline-item.left,
   .timeline-item.right {
     width: 100%;
-    flex-direction: row;
+    flex-direction: column;
+    align-items: flex-start;
     text-align: left;
     align-self: center;
+  }
+  .timeline-logo img {
+    width: 64px;
+    height: 64px;
+    margin: 0 0 14px;
+  }
+  .timeline-content {
+    width: 100%;
   }
   .timeline-line {
     left: 20px;

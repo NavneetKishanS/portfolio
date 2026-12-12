@@ -11,7 +11,7 @@
   justify-content: space-between;
   width: 100%;
   /* IMPORTANT: match About card width */
-  max-width: 1100px;
+  max-width: 1240px;
   min-height: 340px;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -50,8 +50,16 @@
 .hero-text .subtitle {
   font-size: 1.1rem;
   color: var(--color-text-muted);
-  margin-bottom: 1.6rem;
+  margin-bottom: 0.9rem;
   line-height: 1.6;
+}
+
+.hero-summary {
+  max-width: 46ch;
+  margin: 0 0 1.6rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
 }
 
 .hero-buttons {
@@ -82,7 +90,7 @@
 
 .hero-buttons .primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 123, 255, 0.35);
+  box-shadow: 0 6px 14px -8px rgba(0, 123, 255, 0.6);
 }
 
 .hero-buttons .secondary {
@@ -139,7 +147,10 @@
 
 /* === Typing Animation === */
 .subtitle {
-  display: inline-flex;
+  display: flex;
+  /* Reserve a fixed line height so the card doesn't jump while the typed
+     text is empty (between roles) */
+  min-height: 1.9rem;
   align-items: center;
   gap: 4px;
   position: relative;
@@ -184,6 +195,11 @@
   .hero-text {
     padding-right: 0;
     align-items: center;
+  }
+
+  .hero-summary {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-image {
