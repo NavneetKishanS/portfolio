@@ -12,6 +12,16 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+// HashRouter owns the URL hash, so plain "#section" links would change the
+// route and render a blank page. Scroll to the section instead.
+function scrollToSection(e, id) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+
 export default function Header() {
   const [active, setActive] = useState("about");
 
@@ -37,13 +47,14 @@ export default function Header() {
   return (
     <header className="custom-navbar">
       <div className="navbar-left">
-        <span className="navbar-logo">Navneet's Portfolio</span>
+        <span className="navbar-logo">Navneet Kishan S.</span>
       </div>
       <nav className="navbar-center">
         {NAV_LINKS.map(({ id, label }) => (
           <a
             key={id}
             href={`#${id}`}
+            onClick={(e) => scrollToSection(e, id)}
             className={active === id ? "active" : ""}
             aria-current={active === id ? "true" : undefined}
           >

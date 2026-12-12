@@ -1,0 +1,24 @@
+# Navneet Kishan Srinivasan
+
+> Computer scientist and MSc Data Science student at FAU Erlangen-Nürnberg, working on machine learning for medical imaging, healthcare AI and secure interoperable health software. Working student at Siemens Healthineers (Diagnostic Imaging Digital & Automation Platforms).
+
+Personal portfolio: https://navneetkishan.me
+
+## Profile
+- Focus: medical image processing, healthcare AI, FHIR-based health data systems, software engineering.
+- Education: MSc Data Science, FAU Erlangen-Nürnberg (2025 – present); BSc Computer Science, Eötvös Loránd University (2022 – 2025).
+- Experience: Siemens Healthineers (working student), Citibank (quantitative developer intern), ELTE Faculty of Informatics (instructor), Google Developers Group on Campus ELTE (technical lead).
+- Recognition: Special Mention, 2025 TDK Student Scientific Conference (Software Technology Division) for the MedLedger thesis.
+
+## Projects
+- [MedLedger](https://github.com/NavneetKishanS/medledger): secure, modular EHR system integrating HL7 FHIR standards and blockchain-based audit logging.
+- [Radiology Dx Agent](https://github.com/NavneetKishanS/radiology-dx-agent): evidence-based RAG system for radiology differential diagnosis.
+- [Rabin Cryptosystem](https://github.com/NavneetKishanS/rabin-cryptosystem): Rabin cryptosystem and digital signature algorithm.
+- [Safari Simulation](https://github.com/NavneetKishanS/safari-game): simulation game.
+- [Labyrinth](https://github.com/NavneetKishanS/labyrinth-java-swing-game): Java Swing game.
+
+## Elsewhere
+- [GitHub](https://github.com/NavneetKishanS)
+- [LinkedIn](https://www.linkedin.com/in/navneet-kishan-s/)
+- [ResearchGate](https://www.researchgate.net/profile/Navneet-Kishan-Srinivasan)
+- [Kaggle](https://www.kaggle.com/navneetkishans)

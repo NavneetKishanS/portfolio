@@ -1,0 +1,42 @@
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #050507;
+  cursor: pointer;
+}
+
+.intro-title {
+  position: relative;
+  z-index: 10;
+  margin: 0;
+  padding: 0 24px;
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: clamp(2.5rem, 2rem + 3vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.intro-line {
+  display: block;
+}
+
+.intro-line.accent {
+  color: #00bfff;
+}
+
+.intro-word {
+  display: inline-block;
+  margin-right: 0.25em;
+}
+
+.intro-word:last-child {
+  margin-right: 0;
+}

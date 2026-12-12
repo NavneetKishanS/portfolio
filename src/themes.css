@@ -23,7 +23,7 @@
   /* Elevation / motion */
   --shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.06);
   --shadow-md: 0 8px 28px rgba(17, 24, 39, 0.09);
-  --shadow-glow: 0 0 24px rgba(0, 123, 255, 0.18);
+  --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 24px -14px rgba(0, 123, 255, 0.35);
   --radius-lg: 16px;
   --radius-md: 12px;
   --transition-fast: 0.2s ease;
@@ -45,7 +45,7 @@
 
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 24px rgba(0, 191, 255, 0.3);
+  --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 24px -14px rgba(0, 191, 255, 0.45);
 
   color-scheme: dark;
 }
