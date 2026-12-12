@@ -101,3 +101,35 @@
 .contact-social:hover {
   color: var(--color-accent);
 }
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 2rem var(--gutter) 1rem;
+  }
+
+  .contact-card {
+    padding: 1.75rem 1.25rem;
+    max-width: none;
+  }
+
+  .contact-item {
+    max-width: 100%;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+
+  .contact-item a,
+  .contact-item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-links {
+    gap: 1rem;
+  }
+
+  .contact-social {
+    font-size: 1.5rem;
+    padding: 10px;
+  }
+}
