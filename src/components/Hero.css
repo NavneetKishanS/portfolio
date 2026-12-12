@@ -1,7 +1,7 @@
 .hero-section {
   display: flex;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 60px var(--gutter);
   font-family: var(--font-primary);
 }
 
@@ -185,30 +185,107 @@
   }
 }
 
+/* === Tablet === */
+@media (max-width: 1024px) {
+  .hero-card {
+    padding: 32px;
+  }
+  .hero-text {
+    padding-right: 24px;
+  }
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+  .hero-image img {
+    width: 210px;
+    height: 210px;
+  }
+}
+
+/* === Mobile: photo first, then intro, CTAs, socials === */
 @media (max-width: 768px) {
+  .hero-section {
+    padding: 8px var(--gutter) 32px;
+  }
+
   .hero-card {
     flex-direction: column;
-    padding: 32px 24px;
+    padding: 28px 20px 24px;
     text-align: center;
+    min-height: 0;
+    gap: 4px;
+  }
+
+  .hero-image {
+    order: -1;
+    margin: 0 0 12px;
+  }
+
+  .hero-image img {
+    width: 144px;
+    height: 144px;
+    border-width: 3px;
+    box-shadow: 0 0 0 4px var(--color-accent-soft), var(--shadow-sm);
   }
 
   .hero-text {
     padding-right: 0;
     align-items: center;
+    width: 100%;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(1.6rem, 7.2vw, 2.1rem);
+    line-height: 1.15;
+    margin: 0.35rem 0;
+  }
+
+  .hero-text .subtitle,
+  .subtitle {
+    justify-content: center;
+    font-size: 1.05rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.6rem;
   }
 
   .hero-summary {
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto 1.4rem;
+    font-size: 0.97rem;
+    line-height: 1.6;
   }
 
-  .hero-image {
-    margin: 24px 0;
+  .hero-buttons {
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-buttons .primary,
+  .hero-buttons .secondary {
+    flex: 1;
+    min-height: 46px;
   }
 
   .hero-icons-vertical {
     flex-direction: row;
+    justify-content: center;
     align-items: center;
-    margin-left: 0;
+    gap: 1.75rem;
+    margin: 18px 0 0;
+    padding-top: 18px;
+    width: 100%;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero-icons-vertical a {
+    padding: 6px;
+  }
+
+  .hero-icons-vertical img {
+    width: 26px;
+    height: 26px;
+  }
+
+  [data-theme="dark"] .hero-icons-vertical img {
+    filter: grayscale(100%) invert(1);
   }
 }

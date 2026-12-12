@@ -1,7 +1,7 @@
 .about-section {
   display: flex;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 60px var(--gutter);
   font-family: var(--font-primary);
 }
 
@@ -311,4 +311,80 @@
 .gallery-dot.active {
   background: var(--color-accent);
   transform: scale(1.3);
+}
+
+/* === Tablet === */
+@media (max-width: 1024px) {
+  .card__content.terminal-output {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
+
+/* === Mobile: stack terminal over photo, let the card grow === */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 8px var(--gutter) 32px;
+  }
+
+  .about-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* Spotlight tracks a mouse; pointless on touch and it spans half width */
+  .about-card::before {
+    display: none;
+  }
+
+  .text-area {
+    flex: none;
+  }
+
+  .card__content.terminal-output {
+    max-width: 100%;
+    margin: 0;
+    padding: 0.75rem 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    /* Reserve room so the typing animation doesn't push the photo around */
+    min-height: 300px;
+  }
+
+  .card__content.terminal-output.static {
+    min-height: 0;
+    max-height: 420px;
+  }
+
+  .terminal-toggle-label {
+    display: none;
+  }
+
+  .terminal-toggle {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .image-area {
+    flex: none;
+    height: 260px;
+  }
+
+  .caption {
+    font-size: 0.85rem;
+  }
+
+  .gallery-dot {
+    /* Larger touch target without a bigger visual dot */
+    position: relative;
+    width: 8px;
+    height: 8px;
+  }
+  .gallery-dot::after {
+    content: "";
+    position: absolute;
+    inset: -8px -3px;
+  }
 }
