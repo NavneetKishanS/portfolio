@@ -289,3 +289,101 @@
     filter: grayscale(100%) invert(1);
   }
 }
+
+/* === Visual refresh === */
+.hero-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(600px circle at 100% 0%, var(--color-accent-soft), transparent 60%),
+    var(--color-surface);
+}
+
+.hero-text h1 strong {
+  background: linear-gradient(100deg, var(--color-text) 30%, var(--color-accent) 70%, var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: status-ping 2s ease-out infinite;
+}
+
+@keyframes status-ping {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Rotating gradient ring around the portrait */
+.hero-image {
+  position: relative;
+  padding: 6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--color-accent), var(--color-accent-2), var(--color-accent-3), var(--color-accent));
+  animation: ring-spin 12s linear infinite;
+}
+
+.hero-image img {
+  animation: ring-spin 12s linear infinite reverse;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-buttons .primary {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  color: var(--color-accent-contrast);
+}
+
+@media (max-width: 768px) {
+  .hero-status {
+    align-self: center;
+  }
+  .hero-image {
+    padding: 5px;
+  }
+  .hero-image img {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-image img {
+    animation: none;
+  }
+}

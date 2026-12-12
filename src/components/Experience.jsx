@@ -7,7 +7,10 @@ import { FaMapMarkerAlt } from 'react-icons/fa';
 const Experience = () => {
   return (
     <section className="experience-section" id="experience">
-      <h2>Work Experience</h2>
+      <h2>
+        <span className="eyebrow">01 / experience</span>
+        Work Experience
+      </h2>
       <div className="timeline-container">
         <div className="timeline-line" />
         {experienceData.map((exp, index) => {

@@ -153,7 +153,10 @@ export default function Projects() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <h2 className="section-title">Projects</h2>
+        <h2 className="section-title">
+          <span className="eyebrow">03 / projects</span>
+          Projects
+        </h2>
 
         <div className="projects-controls">
           <button type="button" aria-label="Previous project" onClick={() => scrollByCard(-1)}>

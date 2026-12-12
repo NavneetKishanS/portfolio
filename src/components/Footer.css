@@ -47,3 +47,8 @@
     padding: 6px 2px;
   }
 }
+
+/* Leave room so the floating Share button never covers the footer links */
+.site-footer {
+  padding-bottom: 88px;
+}

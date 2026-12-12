@@ -6,7 +6,10 @@ import { FaEnvelope, FaLinkedin, FaGithub, FaMapMarkerAlt } from "react-icons/fa
 export default function Contact() {
   return (
     <section id="contact" className="contact-section">
-      <h2 className="section-title">Contact</h2>
+      <h2 className="section-title">
+        <span className="eyebrow">04 / contact</span>
+        Contact
+      </h2>
 
       <motion.div
         className="contact-card"
