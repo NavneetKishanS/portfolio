@@ -227,8 +227,8 @@
   border-radius: 999px;
   pointer-events: none;
   background:
-    radial-gradient(60% 90% at 22% 50%, rgba(150, 230, 185, 0.6), transparent 70%),
-    radial-gradient(55% 90% at 80% 55%, rgba(215, 245, 228, 0.45), transparent 70%);
+    radial-gradient(60% 90% at 22% 50%, rgba(40, 140, 255, 0.55), transparent 70%),
+    radial-gradient(55% 90% at 80% 55%, rgba(130, 140, 190, 0.4), transparent 70%);
   filter: blur(14px);
   opacity: 0.75;
 }
@@ -244,55 +244,72 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 118px;
-  min-height: 48px;
-  padding: 0 28px;
+  min-width: 132px;
+  min-height: 54px;
+  padding: 0 36px;
   border-radius: 999px;
   font-family: var(--hero-font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
   text-decoration: none;
-  /* liquid glass, soft pastel: frosted white/mint panes, gentle top light, no hard shadows */
-  --glass-tint: rgba(255, 255, 255, 0.14);
-  --glass-edge: rgba(255, 255, 255, 0.38);
-  --glass-shadow: rgba(120, 200, 160, 0.28);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 60%),
-    var(--glass-tint);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -8px 16px rgba(255, 255, 255, 0.06),
-    0 8px 26px -12px var(--glass-shadow);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease,
-    background-color 0.35s ease;
+  color: #fff;
+  /* fine film grain, shared by both variants */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
-[data-theme="light"] .hero-btn {
-  --glass-tint: rgba(255, 255, 255, 0.5);
-  --glass-edge: rgba(255, 255, 255, 0.95);
-  --glass-shadow: rgba(90, 170, 130, 0.35);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -8px 16px rgba(255, 255, 255, 0.25),
-    0 0 0 1px rgba(60, 120, 90, 0.1),
-    0 8px 26px -12px var(--glass-shadow);
+/* grain layer */
+.hero-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--grain);
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
-/* primary: pastel mint glass with deep-green text (about 7:1 contrast) */
+/* "Bright": vivid accent glass, lighter at the top, deeper at the bottom */
 .hero-btn-primary {
-  --glass-tint: rgba(190, 240, 210, 0.72);
-  --glass-edge: rgba(235, 255, 243, 0.8);
-  color: #0b2417;
+  background: linear-gradient(180deg, #2f8ef0 0%, #1470e0 55%, #0a5fc8 100%);
+  border: 1px solid rgba(190, 225, 255, 0.75);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -10px 18px rgba(0, 60, 160, 0.22),
+    0 10px 26px -12px rgba(20, 110, 230, 0.7);
+}
+
+/* "Technical": smoky slate glass with a light rim */
+.hero-btn-secondary {
+  background: linear-gradient(180deg, rgba(150, 156, 184, 0.42) 0%, rgba(70, 74, 98, 0.42) 100%);
+  border: 1px solid rgba(215, 220, 240, 0.4);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -10px 18px rgba(10, 12, 30, 0.25),
+    0 10px 26px -14px rgba(0, 0, 0, 0.6);
 }
 
 [data-theme="light"] .hero-btn-primary {
-  --glass-tint: rgba(190, 240, 210, 0.7);
-  --glass-edge: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -10px 18px rgba(0, 60, 160, 0.2),
+    0 12px 26px -12px rgba(0, 100, 220, 0.55);
+}
+
+[data-theme="light"] .hero-btn-secondary {
+  color: #1c2233;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(214, 222, 240, 0.6) 100%);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 0 -10px 18px rgba(90, 105, 150, 0.14),
+    0 0 0 1px rgba(60, 80, 130, 0.12),
+    0 12px 26px -14px rgba(40, 60, 110, 0.4);
 }
 
 /* a soft specular sweep that glides across on hover */
@@ -324,16 +341,13 @@
   outline-offset: 3px;
 }
 
-/* browsers without backdrop-filter get a more opaque pane instead */
+/* browsers without backdrop-filter: the gradients are already near-opaque enough to read */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hero-btn {
-    --glass-tint: rgba(70, 90, 78, 0.88);
+  .hero-btn-secondary {
+    background: linear-gradient(180deg, #5c6080 0%, #3b3e58 100%);
   }
-  .hero-btn-primary {
-    --glass-tint: rgba(190, 240, 210, 0.95);
-  }
-  [data-theme="light"] .hero-btn {
-    --glass-tint: rgba(255, 255, 255, 0.9);
+  [data-theme="light"] .hero-btn-secondary {
+    background: linear-gradient(180deg, #ffffff 0%, #dde3f2 100%);
   }
 }
 
