@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import IntroGlow from "./IntroGlow";
+import { markIntroDone } from "./introState";
 import "./IntroSplash.css";
 
 const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const HOLD_MS = 1000;
+const HOLD_MS = 1400;
+// The page starts revealing while the curtain is partway up, not after it is gone.
+const REVEAL_LEAD_MS = 420;
 // Module-level flag: resets on every page load/refresh, but survives in-app
 // route changes (e.g. back from a project page) so the intro does not replay.
 let hasPlayed = false;
@@ -31,16 +34,29 @@ export default function IntroSplash() {
   const [visible, setVisible] = useState(
     () => !prefersReducedMotion && !hasPlayed
   );
+  // Remember whether a splash was ever shown, so closing it is not mistaken for "no splash".
+  const hadSplash = useRef(visible);
+
+  const dismiss = () => {
+    setVisible(false);
+    setTimeout(markIntroDone, REVEAL_LEAD_MS);
+  };
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {
+      // No splash this visit (reduced motion, or already played): reveal right away.
+      // When a splash just closed, dismiss() schedules the reveal instead.
+      if (!hadSplash.current) markIntroDone();
+      return undefined;
+    }
     hasPlayed = true;
     document.body.style.overflow = "hidden";
-    const timer = setTimeout(() => setVisible(false), HOLD_MS);
+    const timer = setTimeout(dismiss, HOLD_MS);
     return () => {
       clearTimeout(timer);
       document.body.style.overflow = "";
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   return (
@@ -48,9 +64,9 @@ export default function IntroSplash() {
       {visible && (
         <motion.div
           className="intro-splash"
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: "easeInOut" }}
-          onClick={() => setVisible(false)}
+          exit={{ y: "-100%" }}
+          transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+          onClick={dismiss}
           role="presentation"
         >
           <IntroGlow variant="top" />

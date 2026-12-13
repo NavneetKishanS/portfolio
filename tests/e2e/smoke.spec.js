@@ -67,7 +67,7 @@ test.describe("site with reduced motion", () => {
 
   test("hero Contact button scrolls to contact without changing the route", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".hero-buttons a.secondary").click();
+    await page.locator('.hero-cta a[href="#contact"]').click();
     await expect(page).toHaveURL(/localhost:4173\/?$/);
     await expect(page.locator("#contact")).toBeInViewport({ ratio: 0.05 });
   });

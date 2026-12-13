@@ -1,0 +1,212 @@
+/* ---- tokens: dark theme is the default, light overrides below ---- */
+.gbtn-wrap {
+  --gbtn-time: 400ms;
+  --gbtn-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --gbtn-text: rgba(244, 248, 252, 0.96);
+  --gbtn-text-shadow: rgba(0, 0, 0, 0.35);
+  --gbtn-fill: rgba(255, 255, 255, 0.07);
+  --gbtn-edge-hi: rgba(255, 255, 255, 0.12);
+  --gbtn-edge-glow: rgba(255, 255, 255, 0.04);
+  --gbtn-edge-glow-hover: rgba(255, 255, 255, 0.1);
+  --gbtn-inner-top: rgba(0, 0, 0, 0.18);
+  --gbtn-drop: rgba(0, 0, 0, 0.55);
+  --gbtn-ring-dark: rgba(255, 255, 255, 0.55); /* the travelling highlight on the outline */
+  --gbtn-ring-base: rgba(255, 255, 255, 0.22);
+  --gbtn-shadow-display: none; /* a soft ground shadow is invisible on black */
+
+  position: relative;
+  z-index: 2;
+  border-radius: 999vw;
+  background: transparent;
+  pointer-events: none;
+  width: 8.1em;
+  font-size: 0.95rem;
+  transition: all var(--gbtn-time) var(--gbtn-ease);
+}
+
+/* primary (CV): a brighter pane */
+.gbtn-primary {
+  --gbtn-fill: rgba(255, 255, 255, 0.14);
+  --gbtn-ring-base: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="light"] .gbtn-wrap {
+  --gbtn-text: rgba(40, 44, 52, 1);
+  --gbtn-text-shadow: rgba(0, 0, 0, 0.1);
+  --gbtn-fill: rgba(255, 255, 255, 0.4);
+  --gbtn-edge-hi: rgba(255, 255, 255, 0.5);
+  --gbtn-edge-glow: rgba(255, 255, 255, 0.2);
+  --gbtn-edge-glow-hover: rgba(255, 255, 255, 0.5);
+  --gbtn-inner-top: rgba(0, 0, 0, 0.05);
+  --gbtn-drop: rgba(0, 0, 0, 0.2);
+  --gbtn-ring-dark: rgba(0, 0, 0, 0.5);
+  --gbtn-ring-base: rgba(255, 255, 255, 0.5);
+  --gbtn-shadow-display: block;
+}
+
+[data-theme="light"] .gbtn-primary {
+  --gbtn-fill: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- soft ground shadow ---- */
+.gbtn-shadow {
+  --cut: 2em;
+  display: var(--gbtn-shadow-display);
+  position: absolute;
+  width: calc(100% + var(--cut));
+  height: calc(100% + var(--cut));
+  top: calc(0% - var(--cut) / 2);
+  left: calc(0% - var(--cut) / 2);
+  filter: blur(clamp(2px, 0.125em, 12px));
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gbtn-shadow::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: 999vw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1));
+  width: calc(100% - var(--cut) - 0.25em);
+  height: calc(100% - var(--cut) - 0.25em);
+  top: calc(var(--cut) - 0.5em);
+  left: calc(var(--cut) - 0.875em);
+  padding: 0.125em;
+  box-sizing: border-box;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: all var(--gbtn-time) var(--gbtn-ease);
+  overflow: visible;
+}
+
+/* ---- the pane ---- */
+.gbtn {
+  --border-width: clamp(1px, 0.0625em, 4px);
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--gbtn-fill);
+  border-radius: 999vw;
+  box-shadow:
+    inset 0 0.125em 0.125em var(--gbtn-inner-top),
+    inset 0 -0.125em 0.125em var(--gbtn-edge-hi),
+    0 0.25em 0.125em -0.125em var(--gbtn-drop),
+    0 0 0.1em 0.25em inset var(--gbtn-edge-glow);
+  backdrop-filter: blur(clamp(1px, 0.125em, 4px));
+  -webkit-backdrop-filter: blur(clamp(1px, 0.125em, 4px));
+  transition: all var(--gbtn-time) var(--gbtn-ease);
+}
+
+.gbtn:hover {
+  transform: scale(0.975);
+  backdrop-filter: blur(0.01em);
+  -webkit-backdrop-filter: blur(0.01em);
+  box-shadow:
+    inset 0 0.125em 0.125em var(--gbtn-inner-top),
+    inset 0 -0.125em 0.125em var(--gbtn-edge-hi),
+    0 0.15em 0.05em -0.1em var(--gbtn-drop),
+    0 0 0.05em 0.1em inset var(--gbtn-edge-glow-hover);
+}
+
+/* keyboard focus */
+.gbtn:focus-visible {
+  outline: 2px solid var(--color-accent, #4da3ff);
+  outline-offset: 4px;
+}
+
+/* label */
+.gbtn span {
+  position: relative;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  /* same family as the name, so the buttons feel part of the headline */
+  font-family: var(--hero-font-name, "Bricolage Grotesque", "Inter", sans-serif);
+  letter-spacing: -0.005em;
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.25;
+  color: var(--gbtn-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-shadow: 0 0.25em 0.05em var(--gbtn-text-shadow);
+  padding-block: 0.8em;
+  text-align: center;
+  transition: all var(--gbtn-time) var(--gbtn-ease);
+}
+
+.gbtn:hover span {
+  text-shadow: 0.025em 0.025em 0.025em var(--gbtn-text-shadow);
+}
+
+/* thin outline */
+.gbtn::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 999vw;
+  width: calc(100% + var(--border-width));
+  height: calc(100% + var(--border-width));
+  top: calc(0% - var(--border-width) / 2);
+  left: calc(0% - var(--border-width) / 2);
+  padding: var(--border-width);
+  box-sizing: border-box;
+  background: var(--gbtn-ring-base);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: all var(--gbtn-time) var(--gbtn-ease);
+  pointer-events: none;
+}
+
+/* ground shadow tightens on hover */
+.gbtn-wrap:has(.gbtn:hover) .gbtn-shadow {
+  filter: blur(clamp(2px, 0.0625em, 6px));
+  transition: filter var(--gbtn-time) var(--gbtn-ease);
+}
+
+.gbtn-wrap:has(.gbtn:hover) .gbtn-shadow::after {
+  top: calc(var(--cut) - 0.875em);
+}
+
+/* press: tilts back */
+.gbtn-wrap:has(.gbtn:active) {
+  transform: rotate3d(1, 0, 0, 25deg);
+}
+
+.gbtn-wrap:has(.gbtn:active) .gbtn-shadow {
+  filter: blur(clamp(2px, 0.125em, 12px));
+}
+
+.gbtn-wrap:has(.gbtn:active) .gbtn-shadow::after {
+  top: calc(var(--cut) - 0.5em);
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gbtn-wrap,
+  .gbtn,
+  .gbtn span,
+  .gbtn-shadow::after {
+    transition: none;
+  }
+  .gbtn:hover {
+    transform: none;
+  }
+  .gbtn-wrap:has(.gbtn:active) {
+    transform: none;
+  }
+}

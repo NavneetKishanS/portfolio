@@ -15,6 +15,7 @@ Personal portfolio: https://navneetkishan.me
 - [Radiology Dx Agent](https://github.com/NavneetKishanS/radiology-dx-agent): evidence-based RAG system for radiology differential diagnosis.
 - [Rabin Cryptosystem](https://github.com/NavneetKishanS/rabin-cryptosystem): Rabin cryptosystem and digital signature algorithm.
 - [Safari Simulation](https://github.com/NavneetKishanS/safari-game): simulation game.
+- GNN Path Planning: comparative analysis of GraphSAGE-based GNN path planning against classical A* search (2025 – 2026).
 - [Labyrinth](https://github.com/NavneetKishanS/labyrinth-java-swing-game): Java Swing game.
 
 ## Elsewhere

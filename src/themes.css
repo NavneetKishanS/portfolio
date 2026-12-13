@@ -36,7 +36,7 @@
 }
 
 [data-theme="dark"] {
-  --color-bg: #0b0d13;
+  --color-bg: #000000;
   --color-surface: #12141c;
   --color-surface-alt: #171a24;
   --color-text: #f1f1f1;
