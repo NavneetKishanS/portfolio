@@ -91,10 +91,22 @@
   letter-spacing: -0.015em;
 }
 
+/* Each name line lives in a mask so it can rise into view; the padding/negative margin pair
+   gives italics and descenders room without changing the layout. */
+.hero-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.1em 0.12em;
+  margin: -0.08em -0.1em -0.12em;
+}
+
+.hero-line {
+  display: block;
+  will-change: transform;
+}
+
 /* "I'm" always sits on its own line above the name, like a title card */
 .hero-name .hero-serif {
-  display: block;
-  margin-bottom: 0.04em;
   font-size: 0.78em;
   line-height: 1;
   color: var(--color-text-muted);

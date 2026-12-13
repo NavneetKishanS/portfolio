@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import profilePic from "../assets/profile.png";
+import { useIntroDone } from "./introState";
 import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
+const EASE = [0.16, 1, 0.3, 1];
 
-function useTyped(reduce) {
+function useTyped(reduce, active) {
   const [text, setText] = useState(reduce ? ROLES[0] : "");
   const [index, setIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (reduce) return; // static role, no timers
+    if (reduce || !active) return undefined; // static role, or wait for the reveal
     const current = ROLES[index];
     const delay = deleting ? 45 : text.length === current.length ? 1500 : 95;
     const t = setTimeout(() => {
@@ -24,46 +26,65 @@ function useTyped(reduce) {
       }
     }, delay);
     return () => clearTimeout(t);
-  }, [text, deleting, index, reduce]);
+  }, [text, deleting, index, reduce, active]);
 
   return text;
 }
 
 export default function Hero() {
   const reduce = useReducedMotion();
-  const typed = useTyped(reduce);
+  const ready = useIntroDone(); // false until the splash curtain starts lifting
+  const typed = useTyped(reduce, ready);
 
-  const fade = (i) => ({
-    initial: { opacity: 0, y: reduce ? 0 : 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 * i },
+  // Entrance choreography, in order: label -> name lines rise -> photo opens ->
+  // role -> bio -> locations. Everything is held until `ready`.
+  const rise = (i) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 16 },
+    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: reduce ? 0 : 16 },
+    transition: { duration: 0.8, ease: EASE, delay: 0.1 + 0.09 * i },
+  });
+
+  const line = (i) => ({
+    initial: { y: reduce ? 0 : "115%" },
+    animate: { y: ready ? 0 : reduce ? 0 : "115%" },
+    transition: { duration: 1, ease: EASE, delay: 0.18 + 0.1 * i },
   });
 
   return (
     <section id="hero" className="hero">
       <div className="hero-inner">
         <div className="hero-copy">
-          <motion.p className="hero-hey" {...fade(0)}>
+          <motion.p className="hero-hey" {...rise(0)}>
             Hey there
           </motion.p>
 
-          <motion.h1 className="hero-name" {...fade(1)}>
-            <span className="hero-serif">I'm</span> <span className="hero-sans">Navneet.</span>
+          <h1 className="hero-name">
+            {/* each line sits in a mask and rises into view like a title card */}
+            <span className="hero-mask">
+              <motion.span className="hero-line hero-serif" {...line(0)}>
+                I'm
+              </motion.span>
+            </span>
+            <span className="hero-mask">
+              <motion.span className="hero-line hero-sans" {...line(1)}>
+                Navneet.
+              </motion.span>
+            </span>
             <span className="sr-only"> Navneet Kishan Srinivasan</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p className="hero-role" {...fade(2)} aria-label={`I'm a ${ROLES.join(", ")}`}>
+          <motion.p className="hero-role" {...rise(3)} aria-label={`I'm a ${ROLES.join(", ")}`}>
             <span className="hero-serif" aria-hidden="true">and I'm a&nbsp;</span>
             <span className="hero-typed" aria-hidden="true">{typed}</span>
             {!reduce && <span className="hero-caret" aria-hidden="true" />}
           </motion.p>
 
-          <motion.p className="hero-about" {...fade(3)}>
+          <motion.p className="hero-about" {...rise(4)}>
             I'm doing my MSc in Data Science at FAU Erlangen-Nürnberg, where I work on machine
             learning for medical imaging and on healthcare software that keeps people's data safe.
           </motion.p>
 
-          <motion.ul className="hero-location" aria-label="Locations: Erlangen, Munich, Bengaluru" {...fade(4)}>
+          <motion.ul className="hero-location" aria-label="Locations: Erlangen, Munich, Bengaluru" {...rise(5)}>
             <li className="hero-pin" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16">
                 <path
@@ -78,13 +99,22 @@ export default function Hero() {
           </motion.ul>
         </div>
 
+        {/* the portrait opens like an iris while settling in from a slight zoom */}
         <motion.div
           className="hero-photo"
-          initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+          initial={{ clipPath: reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
+          animate={{ clipPath: ready || reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
+          transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
         >
-          <img src={profilePic} alt="Portrait of Navneet Kishan Srinivasan" width="320" height="320" />
+          <motion.img
+            src={profilePic}
+            alt="Portrait of Navneet Kishan Srinivasan"
+            width="400"
+            height="400"
+            initial={{ scale: reduce ? 1 : 1.25 }}
+            animate={{ scale: ready || reduce ? 1 : 1.25 }}
+            transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
+          />
         </motion.div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useIntroDone } from "./introState";
 import "./SideNav.css";
 
 const SECTIONS = [
@@ -13,6 +14,7 @@ const SECTIONS = [
 // Minimal scroll rail: one tick per section, labels reveal on hover/focus.
 export default function SideNav() {
   const [active, setActive] = useState("hero");
+  const ready = useIntroDone();
 
   useEffect(() => {
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
@@ -28,7 +30,7 @@ export default function SideNav() {
   }, []);
 
   return (
-    <nav className="sidenav" aria-label="Page sections">
+    <nav className={"sidenav" + (ready ? " is-ready" : "")} aria-label="Page sections">
       <ul>
         {SECTIONS.map(({ id, label }) => (
           <li key={id}>

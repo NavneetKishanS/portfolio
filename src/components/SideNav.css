@@ -5,6 +5,13 @@
   transform: translateY(-50%);
   z-index: 40;
   font-family: var(--font-mono);
+  /* arrives last, after the hero has settled */
+  opacity: 0;
+  transition: opacity 0.9s ease 1.4s;
+}
+
+.sidenav.is-ready {
+  opacity: 1;
 }
 
 .sidenav ul {
