@@ -211,51 +211,137 @@
 }
 
 .hero-cta {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
+/* soft colour behind the buttons so the glass has something to refract */
+.hero-cta::before {
+  content: "";
+  position: absolute;
+  inset: -18px -26px;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 90% at 22% 50%, color-mix(in srgb, var(--color-accent) 55%, transparent), transparent 70%),
+    radial-gradient(55% 90% at 80% 55%, rgba(150, 110, 255, 0.4), transparent 70%);
+  filter: blur(14px);
+  opacity: 0.75;
+}
+
+[data-theme="light"] .hero-cta::before {
+  opacity: 0.55;
+}
+
 .hero-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 112px;
-  min-height: 44px;
-  padding: 0 26px;
+  min-width: 118px;
+  min-height: 48px;
+  padding: 0 28px;
   border-radius: 999px;
-  border: 1px solid var(--color-text);
   font-family: var(--hero-font-body);
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-
-.hero-btn-primary {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
-.hero-btn-secondary {
-  background: transparent;
   color: var(--color-text);
+  text-decoration: none;
+  /* liquid glass: frosted, saturated backdrop + lit edges */
+  --glass-tint: rgba(255, 255, 255, 0.1);
+  --glass-edge: rgba(255, 255, 255, 0.34);
+  --glass-shadow: rgba(0, 0, 0, 0.45);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 52%),
+    var(--glass-tint);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 14px rgba(255, 255, 255, 0.06),
+    0 10px 24px -10px var(--glass-shadow);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+[data-theme="light"] .hero-btn {
+  --glass-tint: rgba(255, 255, 255, 0.35);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shadow: rgba(30, 50, 90, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(20, 30, 60, 0.08),
+    0 0 0 1px rgba(20, 30, 60, 0.1),
+    0 10px 24px -10px var(--glass-shadow);
+}
+
+/* primary: same glass, carrying a touch of accent so it reads as the main action */
+.hero-btn-primary {
+  --glass-tint: color-mix(in srgb, var(--color-accent) 30%, rgba(255, 255, 255, 0.08));
+  --glass-edge: color-mix(in srgb, var(--color-accent) 55%, rgba(255, 255, 255, 0.4));
+}
+
+[data-theme="light"] .hero-btn-primary {
+  --glass-tint: color-mix(in srgb, var(--color-accent) 22%, rgba(255, 255, 255, 0.45));
+  --glass-edge: color-mix(in srgb, var(--color-accent) 40%, rgba(255, 255, 255, 0.9));
+}
+
+/* a soft specular sweep that glides across on hover */
+.hero-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.02);
 }
 
-.hero-btn-secondary:hover {
-  background: var(--color-text);
-  color: var(--color-bg);
+.hero-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.hero-btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .hero-btn:focus-visible,
 .hero-socials a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* browsers without backdrop-filter get a more opaque pane instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-btn {
+    --glass-tint: rgba(60, 64, 72, 0.85);
+  }
+  [data-theme="light"] .hero-btn {
+    --glass-tint: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .hero-btn::after {
+    transition: none;
+  }
+  .hero-btn:hover {
+    transform: none;
+  }
 }
 
 /* Socials: monochrome glyphs painted with the text colour, so they invert with the theme. */
@@ -287,8 +373,18 @@
 /* Desktop: socials stand in a vertical column beside the photo. Phones: inline under the buttons. */
 .hero-socials-side {
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
+}
+
+.hero-socials-side a {
+  width: 52px;
+  height: 52px;
+}
+
+.hero-socials-side .hero-social-icon {
+  width: 30px;
+  height: 30px;
 }
 
 .hero-socials-inline {
