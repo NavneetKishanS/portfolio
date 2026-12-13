@@ -4,6 +4,15 @@ import experienceData from '../data/experienceData.js';
 import { motion } from 'framer-motion';
 import { FaMapMarkerAlt } from 'react-icons/fa';
 
+// "2026-02" -> "Feb 2026"; anything else (e.g. "present") is shown as written, capitalised.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function formatMonth(value) {
+  const m = /^(\d{4})-(\d{2})$/.exec(value);
+  if (!m) return value.charAt(0).toUpperCase() + value.slice(1);
+  return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+
 const Experience = () => {
   return (
     <section className="experience-section" id="experience">
@@ -26,7 +35,7 @@ const Experience = () => {
               </div>
               <div className="timeline-content">
                 <span className="timeline-date">
-                  {exp.start} – {exp.end}
+                  {formatMonth(exp.start)} – {formatMonth(exp.end)}
                 </span>
                 <h3>{exp.role}</h3>
                 <div className="timeline-meta">

@@ -24,9 +24,10 @@
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: clamp(32px, 6vw, 96px);
+  column-gap: clamp(24px, 3vw, 48px);
 }
 
 /* Type pairing: Source Serif 4 for the name and role (editorial, authoritative),
@@ -283,6 +284,17 @@
   transform: translateY(-2px);
 }
 
+/* Desktop: socials stand in a vertical column beside the photo. Phones: inline under the buttons. */
+.hero-socials-side {
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.hero-socials-inline {
+  display: none;
+}
+
 .hero-social-icon {
   width: 22px;
   height: 22px;
@@ -295,6 +307,12 @@
   .hero-actions {
     flex-direction: column;
     gap: 14px;
+  }
+  .hero-socials-side {
+    display: none;
+  }
+  .hero-socials-inline {
+    display: flex;
   }
   .hero-cta,
   .hero-socials {

@@ -42,6 +42,24 @@ function useTyped(reduce, active) {
   return text;
 }
 
+function SocialLinks({ className, motionProps }) {
+  return (
+    <motion.ul className={className} aria-label="Social links" {...motionProps}>
+      {SOCIALS.map(({ href, icon, label }) => (
+        <li key={icon}>
+          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+            <span
+              className="hero-social-icon"
+              aria-hidden="true"
+              style={{ "--icon": `url(${process.env.PUBLIC_URL}/icons/${icon}.svg)` }}
+            />
+          </a>
+        </li>
+      ))}
+    </motion.ul>
+  );
+}
+
 export default function Hero() {
   const reduce = useReducedMotion();
   const ready = useIntroDone(); // false until the splash curtain starts lifting
@@ -126,19 +144,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.ul className="hero-socials" aria-label="Social links" {...rise(7)}>
-            {SOCIALS.map(({ href, icon, label }) => (
-              <li key={icon}>
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-                  <span
-                    className="hero-social-icon"
-                    aria-hidden="true"
-                    style={{ "--icon": `url(${process.env.PUBLIC_URL}/icons/${icon}.svg)` }}
-                  />
-                </a>
-              </li>
-            ))}
-          </motion.ul>
+          <SocialLinks className="hero-socials hero-socials-inline" motionProps={rise(7)} />
           </div>
         </div>
 
@@ -159,6 +165,9 @@ export default function Hero() {
             transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
           />
         </motion.div>
+
+        {/* desktop: vertical column to the right of the photo */}
+        <SocialLinks className="hero-socials hero-socials-side" motionProps={rise(7)} />
       </div>
     </section>
   );

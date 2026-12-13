@@ -2,7 +2,7 @@ const project3 = {
   id: "project3",
   slug: "labyrinth",
   title: "Labyrinth – Java Swing Based Game",
-  dates: "Dec 2024 – Dec 2024",
+  dates: "Dec 2024",
   description: [
     "Engineered a Java-based Labyrinth game using Swing GUI with object-oriented design patterns for modularity and scalability.",
     "Implemented dynamic maze generation, player visibility constraints, and real-time dragon movement logic.",

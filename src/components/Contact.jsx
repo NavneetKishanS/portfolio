@@ -45,7 +45,7 @@ export default function Contact() {
             <FaGithub />
           </motion.a>
           <motion.a
-            href="https://linkedin.com/in/navneet-kishan-s"
+            href="https://www.linkedin.com/in/navneet-kishan-s/"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-social"
