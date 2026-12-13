@@ -1,32 +1,17 @@
-/* Registered so the outline and sheen angles can animate smoothly. */
-@property --gbtn-angle-1 {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: -75deg;
-}
-
-@property --gbtn-angle-2 {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: -45deg;
-}
-
 /* ---- tokens: dark theme is the default, light overrides below ---- */
 .gbtn-wrap {
   --gbtn-time: 400ms;
   --gbtn-ease: cubic-bezier(0.25, 1, 0.5, 1);
   --gbtn-text: rgba(244, 248, 252, 0.96);
   --gbtn-text-shadow: rgba(0, 0, 0, 0.35);
-  --gbtn-fill-a: rgba(255, 255, 255, 0.05);
-  --gbtn-fill-b: rgba(255, 255, 255, 0.15);
-  --gbtn-edge-hi: rgba(255, 255, 255, 0.3);
-  --gbtn-edge-glow: rgba(255, 255, 255, 0.12);
-  --gbtn-edge-glow-hover: rgba(255, 255, 255, 0.3);
+  --gbtn-fill: rgba(255, 255, 255, 0.07);
+  --gbtn-edge-hi: rgba(255, 255, 255, 0.12);
+  --gbtn-edge-glow: rgba(255, 255, 255, 0.04);
+  --gbtn-edge-glow-hover: rgba(255, 255, 255, 0.1);
   --gbtn-inner-top: rgba(0, 0, 0, 0.18);
   --gbtn-drop: rgba(0, 0, 0, 0.55);
   --gbtn-ring-dark: rgba(255, 255, 255, 0.55); /* the travelling highlight on the outline */
-  --gbtn-ring-base: rgba(255, 255, 255, 0.16);
-  --gbtn-sheen: rgba(255, 255, 255, 0.4);
+  --gbtn-ring-base: rgba(255, 255, 255, 0.22);
   --gbtn-shadow-display: none; /* a soft ground shadow is invisible on black */
 
   position: relative;
@@ -34,23 +19,21 @@
   border-radius: 999vw;
   background: transparent;
   pointer-events: none;
+  width: 8.6em;
   font-size: 1.05rem;
   transition: all var(--gbtn-time) var(--gbtn-ease);
 }
 
 /* primary (CV): a brighter pane */
 .gbtn-primary {
-  --gbtn-fill-a: rgba(255, 255, 255, 0.1);
-  --gbtn-fill-b: rgba(255, 255, 255, 0.28);
-  --gbtn-edge-glow: rgba(255, 255, 255, 0.2);
-  --gbtn-ring-base: rgba(255, 255, 255, 0.28);
+  --gbtn-fill: rgba(255, 255, 255, 0.14);
+  --gbtn-ring-base: rgba(255, 255, 255, 0.3);
 }
 
 [data-theme="light"] .gbtn-wrap {
   --gbtn-text: rgba(40, 44, 52, 1);
   --gbtn-text-shadow: rgba(0, 0, 0, 0.1);
-  --gbtn-fill-a: rgba(255, 255, 255, 0.05);
-  --gbtn-fill-b: rgba(255, 255, 255, 0.2);
+  --gbtn-fill: rgba(255, 255, 255, 0.4);
   --gbtn-edge-hi: rgba(255, 255, 255, 0.5);
   --gbtn-edge-glow: rgba(255, 255, 255, 0.2);
   --gbtn-edge-glow-hover: rgba(255, 255, 255, 0.5);
@@ -58,14 +41,11 @@
   --gbtn-drop: rgba(0, 0, 0, 0.2);
   --gbtn-ring-dark: rgba(0, 0, 0, 0.5);
   --gbtn-ring-base: rgba(255, 255, 255, 0.5);
-  --gbtn-sheen: rgba(255, 255, 255, 0.5);
   --gbtn-shadow-display: block;
 }
 
 [data-theme="light"] .gbtn-primary {
-  --gbtn-fill-a: rgba(255, 255, 255, 0.35);
-  --gbtn-fill-b: rgba(255, 255, 255, 0.7);
-  --gbtn-edge-glow: rgba(255, 255, 255, 0.5);
+  --gbtn-fill: rgba(255, 255, 255, 0.7);
 }
 
 /* ---- soft ground shadow ---- */
@@ -111,11 +91,12 @@
   cursor: pointer;
   position: relative;
   z-index: 3;
-  display: inline-block;
+  display: block;
+  width: 100%;
   min-height: 44px;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
-  background: linear-gradient(-75deg, var(--gbtn-fill-a), var(--gbtn-fill-b), var(--gbtn-fill-a));
+  background: var(--gbtn-fill);
   border-radius: 999vw;
   box-shadow:
     inset 0 0.125em 0.125em var(--gbtn-inner-top),
@@ -159,9 +140,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-shadow: 0 0.25em 0.05em var(--gbtn-text-shadow);
-  padding-inline: 2.1em;
   padding-block: 0.95em;
-  min-width: 4.2em;
   text-align: center;
   transition: all var(--gbtn-time) var(--gbtn-ease);
 }
@@ -170,45 +149,7 @@
   text-shadow: 0.025em 0.025em 0.025em var(--gbtn-text-shadow);
 }
 
-/* sheen that glides across on hover */
-.gbtn span::after {
-  content: "";
-  display: block;
-  position: absolute;
-  z-index: 3;
-  width: calc(100% - var(--border-width));
-  height: calc(100% - var(--border-width));
-  top: calc(0% + var(--border-width) / 2);
-  left: calc(0% + var(--border-width) / 2);
-  box-sizing: border-box;
-  border-radius: 999vw;
-  overflow: clip;
-  background: linear-gradient(
-    var(--gbtn-angle-2),
-    rgba(255, 255, 255, 0) 0%,
-    var(--gbtn-sheen) 40% 50%,
-    rgba(255, 255, 255, 0) 55%
-  );
-  mix-blend-mode: screen;
-  pointer-events: none;
-  background-size: 200% 200%;
-  background-position: 0% 50%;
-  background-repeat: no-repeat;
-  transition:
-    background-position calc(var(--gbtn-time) * 1.25) var(--gbtn-ease),
-    --gbtn-angle-2 calc(var(--gbtn-time) * 1.25) var(--gbtn-ease);
-}
-
-.gbtn:hover span::after {
-  background-position: 25% 50%;
-}
-
-.gbtn:active span::after {
-  background-position: 50% 15%;
-  --gbtn-angle-2: -15deg;
-}
-
-/* outline with a travelling highlight */
+/* thin outline */
 .gbtn::after {
   content: "";
   position: absolute;
@@ -221,32 +162,13 @@
   left: calc(0% - var(--border-width) / 2);
   padding: var(--border-width);
   box-sizing: border-box;
-  background:
-    conic-gradient(
-      from var(--gbtn-angle-1) at 50% 50%,
-      var(--gbtn-ring-dark),
-      rgba(0, 0, 0, 0) 5% 40%,
-      var(--gbtn-ring-dark) 50%,
-      rgba(0, 0, 0, 0) 60% 95%,
-      var(--gbtn-ring-dark)
-    ),
-    linear-gradient(180deg, var(--gbtn-ring-base), var(--gbtn-ring-base));
+  background: var(--gbtn-ring-base);
   mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-  transition:
-    all var(--gbtn-time) var(--gbtn-ease),
-    --gbtn-angle-1 500ms ease;
+  transition: all var(--gbtn-time) var(--gbtn-ease);
   pointer-events: none;
-}
-
-.gbtn:hover::after {
-  --gbtn-angle-1: -125deg;
-}
-
-.gbtn:active::after {
-  --gbtn-angle-1: -75deg;
 }
 
 /* ground shadow tightens on hover */
@@ -273,25 +195,10 @@
   opacity: 0.75;
 }
 
-/* touch: no hover-driven angle changes */
-@media (hover: none) and (pointer: coarse) {
-  .gbtn span::after,
-  .gbtn:active span::after {
-    --gbtn-angle-2: -45deg;
-  }
-  .gbtn::after,
-  .gbtn:hover::after,
-  .gbtn:active::after {
-    --gbtn-angle-1: -75deg;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .gbtn-wrap,
   .gbtn,
   .gbtn span,
-  .gbtn span::after,
-  .gbtn::after,
   .gbtn-shadow::after {
     transition: none;
   }
