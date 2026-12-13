@@ -45,6 +45,7 @@ export default function ShareCard() {
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
     closeRef.current?.focus();
     const onKey = (e) => {
       if (e.key === "Escape") return setOpen(false);
@@ -68,7 +69,7 @@ export default function ShareCard() {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [open]);
 
