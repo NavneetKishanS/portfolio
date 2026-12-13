@@ -162,6 +162,12 @@
   pointer-events: none;
 }
 
+/* An empty span has no baseline, which made the row grow whenever the word was fully
+   deleted. A zero-width character keeps a real baseline so the line height never changes. */
+.hero-typed::before {
+  content: "\200b";
+}
+
 .hero-caret {
   align-self: center;
   margin-left: 4px;
