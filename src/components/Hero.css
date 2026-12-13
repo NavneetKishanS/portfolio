@@ -138,6 +138,30 @@
   color: var(--color-accent);
 }
 
+/* Fixed-width slot for the typed word: both children share one grid cell, and the hidden
+   one is the longest role, so the line's width (and the lead-in's position) never changes. */
+.hero-typed-slot {
+  display: inline-grid;
+  align-items: baseline;
+}
+
+.hero-typed-slot > * {
+  grid-area: 1 / 1;
+}
+
+.hero-typed-live {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.hero-typed-sizer {
+  padding-right: 6px; /* room for the caret (2px + 4px margin) so the slot never grows */
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .hero-caret {
   align-self: center;
   margin-left: 4px;

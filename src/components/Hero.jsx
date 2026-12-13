@@ -6,6 +6,7 @@ import GlassButton from "./GlassButton";
 import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
+const LONGEST_ROLE = ROLES.reduce((a, b) => (b.length > a.length ? b : a), "");
 const EASE = [0.16, 1, 0.3, 1];
 const CV_URL = "https://github.com/NavneetKishanS/CV/blob/main/CV_Navneet_Sep_2026.pdf";
 const SOCIALS = [
@@ -105,8 +106,14 @@ export default function Hero() {
 
           <motion.p className="hero-role" {...rise(3)} aria-label={`I'm a ${ROLES.join(", ")}`}>
             <span className="hero-serif" aria-hidden="true">and I'm a&nbsp;</span>
-            <span className="hero-typed" aria-hidden="true">{typed}</span>
-            {!reduce && <span className="hero-caret" aria-hidden="true" />}
+            {/* the slot is as wide as the longest role, so "and I'm a" never shifts while typing */}
+            <span className="hero-typed-slot" aria-hidden="true">
+              <span className="hero-typed-live">
+                <span className="hero-typed">{typed}</span>
+                {!reduce && <span className="hero-caret" />}
+              </span>
+              <span className="hero-typed hero-typed-sizer">{LONGEST_ROLE}</span>
+            </span>
           </motion.p>
 
           <motion.p className="hero-about" {...rise(4)}>
