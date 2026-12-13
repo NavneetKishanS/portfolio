@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import profilePic from "../assets/profile.png";
 import { useIntroDone } from "./introState";
+import Glassmorphism from "./Glassmorphism";
 import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
@@ -129,19 +130,23 @@ export default function Hero() {
 
           <div className="hero-actions">
           <motion.div className="hero-cta" {...rise(6)}>
-            <a className="hero-btn hero-btn-primary" href={CV_URL} target="_blank" rel="noopener noreferrer">
-              CV
-            </a>
-            <a
-              className="hero-btn hero-btn-secondary"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-              }}
-            >
-              Contact
-            </a>
+            <Glassmorphism draggable={false} borderRadius="16px" blurIntensity="xl" glowIntensity="none" shadowIntensity="md">
+              <a className="hero-btn" href={CV_URL} target="_blank" rel="noopener noreferrer">
+                CV
+              </a>
+            </Glassmorphism>
+            <Glassmorphism draggable={false} borderRadius="16px" blurIntensity="xl" glowIntensity="none" shadowIntensity="sm">
+              <a
+                className="hero-btn"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("contact")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+                }}
+              >
+                Contact
+              </a>
+            </Glassmorphism>
           </motion.div>
 
           <SocialLinks className="hero-socials hero-socials-inline" motionProps={rise(7)} />
