@@ -6,6 +6,17 @@ import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
 const EASE = [0.16, 1, 0.3, 1];
+const CV_URL = "https://github.com/NavneetKishanS/CV/blob/main/CV_Navneet_Sep_2026.pdf";
+const SOCIALS = [
+  { href: "https://github.com/NavneetKishanS", icon: "github", label: "GitHub" },
+  { href: "https://www.linkedin.com/in/navneet-kishan-s/", icon: "linkedin", label: "LinkedIn" },
+  { href: "https://www.kaggle.com/navneetkishans", icon: "kaggle", label: "Kaggle" },
+  {
+    href: "https://www.researchgate.net/profile/Navneet-Kishan-Srinivasan",
+    icon: "researchgate",
+    label: "ResearchGate",
+  },
+];
 
 function useTyped(reduce, active) {
   const [text, setText] = useState(reduce ? ROLES[0] : "");
@@ -97,6 +108,38 @@ export default function Hero() {
               <li key={city}>{city}</li>
             ))}
           </motion.ul>
+
+          <div className="hero-actions">
+          <motion.div className="hero-cta" {...rise(6)}>
+            <a className="hero-btn hero-btn-primary" href={CV_URL} target="_blank" rel="noopener noreferrer">
+              CV
+            </a>
+            <a
+              className="hero-btn hero-btn-secondary"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+              }}
+            >
+              Contact
+            </a>
+          </motion.div>
+
+          <motion.ul className="hero-socials" aria-label="Social links" {...rise(7)}>
+            {SOCIALS.map(({ href, icon, label }) => (
+              <li key={icon}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                  <span
+                    className="hero-social-icon"
+                    aria-hidden="true"
+                    style={{ "--icon": `url(${process.env.PUBLIC_URL}/icons/${icon}.svg)` }}
+                  />
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+          </div>
         </div>
 
         {/* the portrait opens like an iris while settling in from a slight zoom */}
