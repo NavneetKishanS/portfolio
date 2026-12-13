@@ -131,9 +131,10 @@
   display: block;
   user-select: none;
   -webkit-user-select: none;
-  font-family: var(--hero-font-body, "Inter", sans-serif);
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  /* same family as the name, so the buttons feel part of the headline */
+  font-family: var(--hero-font-name, "Bricolage Grotesque", "Inter", sans-serif);
+  letter-spacing: -0.005em;
+  font-weight: 600;
   font-size: 1em;
   line-height: 1.25;
   color: var(--gbtn-text);
