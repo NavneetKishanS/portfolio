@@ -65,3 +65,12 @@
   width: 0;
   height: 0;
 }
+
+/* Whole switch area is the tap target */
+.ui-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  cursor: pointer;
+}

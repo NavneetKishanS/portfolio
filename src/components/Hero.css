@@ -90,7 +90,7 @@
 
 .hero-buttons .primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px -8px rgba(0, 123, 255, 0.6);
+  box-shadow: 0 6px 14px -8px rgba(10, 95, 196, 0.5);
 }
 
 .hero-buttons .secondary {
@@ -225,7 +225,7 @@
     width: 144px;
     height: 144px;
     border-width: 3px;
-    box-shadow: 0 0 0 4px var(--color-accent-soft), var(--shadow-sm);
+    
   }
 
   .hero-text {
@@ -287,5 +287,99 @@
 
   [data-theme="dark"] .hero-icons-vertical img {
     filter: grayscale(100%) invert(1);
+  }
+}
+
+/* === Refinements === */
+.hero-card {
+  border: 1px solid var(--color-border);
+}
+
+.hero-status {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.hero-image img {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-buttons .primary {
+  color: var(--color-accent-contrast);
+}
+
+.hero-icons-vertical a {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .hero-status {
+    align-self: center;
+  }
+  .hero-image img {
+    box-shadow: none;
+  }
+  .hero-icons-vertical {
+    gap: 0.5rem;
+  }
+}
+
+.hero-icons-vertical img {
+  opacity: 0.75;
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+}
+.hero-icons-vertical a:hover img,
+.hero-icons-vertical a:focus-visible img {
+  opacity: 1;
+}
+
+/* === Cursor-reactive glow (mouse only; JS skips touch / reduced motion) === */
+.hero-card {
+  position: relative;
+  --px: 0;
+  --py: 0;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 11%, transparent),
+    transparent 70%
+  );
+  transition: opacity 400ms ease;
+}
+
+.hero-card.is-tracking::before {
+  opacity: 1;
+}
+
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-image img {
+  transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 6px), 0);
+  transition: transform 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card::before {
+    display: none;
+  }
+  .hero-image img {
+    transform: none;
   }
 }

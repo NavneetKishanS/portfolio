@@ -16,8 +16,8 @@
   --color-text: #14161a;
   --color-text-muted: #565b66;
   --color-border: #e6e8ec;
-  --color-accent: #007bff;
-  --color-accent-soft: rgba(0, 123, 255, 0.12);
+  --color-accent: #0a5fc4; /* 6.1:1 on white, AA for text and white-on-accent buttons */
+  --color-accent-soft: rgba(10, 95, 196, 0.1);
   --color-accent-contrast: #ffffff;
 
   /* Page gutter: horizontal breathing room around full-width cards */

@@ -3,6 +3,8 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./ThemeContext";
 import "./themes.css";
 import IntroSplash from "./components/IntroSplash";
+import Ambient from "./components/Ambient";
+import ShareCard from "./components/ShareCard";
 import Header from "./components/Header";
 import About from "./components/About";
 import Experience from "./components/Experience";
@@ -17,7 +19,9 @@ function Home() {
   return (
     <>
       <IntroSplash />
+      <Ambient />
       <Header />
+      <ShareCard />
       <main>
         <Hero />
         <About />

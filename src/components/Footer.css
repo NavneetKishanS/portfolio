@@ -44,6 +44,14 @@
     gap: 24px;
   }
   .site-footer a {
-    padding: 6px 2px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
   }
+}
+
+/* Leave room so the floating Share button never covers the footer links */
+.site-footer {
+  padding-bottom: 88px;
 }
