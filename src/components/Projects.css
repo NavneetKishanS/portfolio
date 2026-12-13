@@ -6,6 +6,7 @@
   color: var(--color-text);
   border-radius: var(--radius-lg);
   max-width: 1240px; /* ✅ consistent width */
+  width: calc(100% - 2 * var(--gutter));
   margin: 0 auto 60px auto;
   box-shadow: var(--shadow-sm);
   transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
@@ -80,6 +81,7 @@
   display: flex;
   gap: 1rem;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   padding: 4px 0 12px;
   scrollbar-width: none;
 }
@@ -99,8 +101,9 @@
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   width: 320px;
-  min-height: 540px;
+  min-height: 500px;
   flex-shrink: 0;
+  scroll-snap-align: start;
   transition:
     box-shadow 0.3s ease,
     border-color 0.3s ease,
@@ -195,9 +198,6 @@
   transform: translateY(0);
 }
 
-.project-card:hover .project-thumbnail {
-  transform: scale(1.02);
-}
 
 .project-card-content {
   flex: 1;
@@ -258,12 +258,103 @@
 }
 
 /* === Responsive === */
+@media (max-width: 1024px) {
+  .projects-section {
+    padding: 3rem 1.25rem;
+  }
+  .section-title {
+    margin-bottom: 40px;
+  }
+  .project-card {
+    width: 290px;
+  }
+}
+
 @media (max-width: 768px) {
+  .projects-section {
+    padding: 2.5rem 0 1.75rem;
+    margin-bottom: 32px;
+  }
+
+  .section-title,
+  .contact-section .section-title {
+    font-size: 1.75rem;
+    margin-bottom: 24px;
+  }
+
+  .projects-controls {
+    margin-bottom: 1rem;
+  }
+
+  /* 44px minimum touch targets */
+  .projects-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .projects-scroll-wrapper {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+
   .projects-scroll {
     gap: 0.75rem;
+    padding: 4px 16px 12px;
+    scroll-padding-inline: 16px;
   }
 
   .project-card {
-    width: 260px;
+    width: min(280px, 78vw);
+    min-height: 0;
+  }
+
+  .project-thumbnail {
+    height: 170px;
+  }
+
+  .project-github-badge {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Hover-only overlay is unreachable on touch */
+  .project-thumbnail-overlay {
+    display: none;
+  }
+}
+
+/* Desktop: show every project at once instead of a carousel */
+@media (min-width: 1025px) {
+  .projects-controls {
+    display: none;
+  }
+
+  .projects-scroll-wrapper {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .projects-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+    padding: 4px 0 0;
+  }
+
+  .project-card {
+    width: auto;
+    min-height: 0;
+  }
+}
+
+@media (hover: hover) {
+  .project-card {
+    transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
   }
 }

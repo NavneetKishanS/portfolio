@@ -13,14 +13,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Same gates as pull requests: lint, build, e2e and Lighthouse must pass
+  # before anything is published.
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   build-and-deploy:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "18"
           cache: "npm"

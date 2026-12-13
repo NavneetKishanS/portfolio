@@ -6,7 +6,9 @@ import "./Education.css";
 export default function Education() {
   return (
     <section id="education" className="education-section">
-      <h2 className="section-title">Education</h2>
+      <h2 className="section-title">
+        Education
+      </h2>
       <div className="education-list">
         {educationData.map((edu, index) => (
           <motion.div

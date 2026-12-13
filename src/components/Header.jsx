@@ -1,5 +1,5 @@
 // src/components/Header.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import "./Header.css";
@@ -24,6 +24,34 @@ function scrollToSection(e, id) {
 
 export default function Header() {
   const [active, setActive] = useState("about");
+  const [hidden, setHidden] = useState(false);
+  const navRef = useRef(null);
+
+  // Mobile: tuck the header away while scrolling down, bring it back on
+  // scroll-up. CSS only applies the hidden state at small widths.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (Math.abs(delta) < 8) return;
+      setHidden(delta > 0 && y > 160);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Keep the active pill visible in the horizontally scrollable mobile nav
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav?.querySelector("a.active");
+    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({
+      left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
 
   useEffect(() => {
     const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean);
@@ -45,11 +73,11 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="custom-navbar">
+    <header className={`custom-navbar${hidden ? " nav-hidden" : ""}`}>
       <div className="navbar-left">
         <span className="navbar-logo">Navneet Kishan S.</span>
       </div>
-      <nav className="navbar-center">
+      <nav className="navbar-center" ref={navRef} aria-label="Sections">
         {NAV_LINKS.map(({ id, label }) => (
           <a
             key={id}

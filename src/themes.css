@@ -16,9 +16,12 @@
   --color-text: #14161a;
   --color-text-muted: #565b66;
   --color-border: #e6e8ec;
-  --color-accent: #007bff;
-  --color-accent-soft: rgba(0, 123, 255, 0.12);
+  --color-accent: #0a5fc4; /* 6.1:1 on white, AA for text and white-on-accent buttons */
+  --color-accent-soft: rgba(10, 95, 196, 0.1);
   --color-accent-contrast: #ffffff;
+
+  /* Page gutter: horizontal breathing room around full-width cards */
+  --gutter: 20px;
 
   /* Elevation / motion */
   --shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.06);
@@ -83,4 +86,25 @@ html {
 /* Keep anchored sections clear of the sticky header on jump-to-section nav */
 section[id] {
   scroll-margin-top: 96px;
+}
+
+/* Prevent accidental horizontal scroll on small screens */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+  }
+  section[id] {
+    scroll-margin-top: 112px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 12px;
+  }
 }

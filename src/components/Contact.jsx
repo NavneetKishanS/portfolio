@@ -6,7 +6,9 @@ import { FaEnvelope, FaLinkedin, FaGithub, FaMapMarkerAlt } from "react-icons/fa
 export default function Contact() {
   return (
     <section id="contact" className="contact-section">
-      <h2 className="section-title">Contact</h2>
+      <h2 className="section-title">
+        Contact
+      </h2>
 
       <motion.div
         className="contact-card"
@@ -32,30 +34,24 @@ export default function Contact() {
         </div>
 
         <div className="contact-links">
-          <motion.a
+          <a
             href="https://github.com/NavneetKishanS"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-social"
             aria-label="GitHub"
-            whileHover={{ scale: 1.15, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 12 }}
           >
             <FaGithub />
-          </motion.a>
-          <motion.a
-            href="https://www.linkedin.com/in/navneet-kishan-s/"
+          </a>
+          <a
+            href="https://linkedin.com/in/navneet-kishan-s"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-social"
             aria-label="LinkedIn"
-            whileHover={{ scale: 1.15, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 12 }}
           >
             <FaLinkedin />
-          </motion.a>
+          </a>
         </div>
       </motion.div>
     </section>
