@@ -81,13 +81,6 @@ export default function Hero() {
 
   return (
     <section id="hero" className="hero">
-      {/* gentle lens warp used by the glass buttons (Chromium); other browsers just blur */}
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
-        <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="22" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
       <div className="hero-inner">
         <div className="hero-copy">
           <motion.p className="hero-hey" {...rise(0)}>
