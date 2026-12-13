@@ -11,6 +11,7 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
+import SideNav from "./components/SideNav";
 import ProjectDetail from "./components/ProjectDetail";
 
 function Home() {
@@ -18,6 +19,7 @@ function Home() {
     <>
       <IntroSplash />
       <Header />
+      <SideNav />
       <main>
         <Hero />
         <About />

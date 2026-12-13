@@ -1,138 +1,92 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import profilePic from "../assets/profile.png";
 import "./Hero.css";
 
-const LINKEDIN_URL = "https://www.linkedin.com/in/navneet-kishan-s/";
+const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
 
-const prefersReducedMotion =
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
-
-export default function Hero() {
-  const roles = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
-  const [text, setText] = useState(prefersReducedMotion ? roles[0] : "");
+function useTyped(reduce) {
+  const [text, setText] = useState(reduce ? ROLES[0] : "");
   const [index, setIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion) return; // static role text, no timers
-
-    const current = roles[index % roles.length];
-    const speed = isDeleting ? 60 : 120;
-
-    const timeout = setTimeout(() => {
-      if (!isDeleting && text.length < current.length) {
-        setText(current.substring(0, text.length + 1));
-      } else if (isDeleting && text.length > 0) {
-        setText(current.substring(0, text.length - 1));
-      } else if (!isDeleting && text.length === current.length) {
-        setTimeout(() => setIsDeleting(true), 1500);
-      } else if (isDeleting && text.length === 0) {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % roles.length);
+    if (reduce) return; // static role, no timers
+    const current = ROLES[index];
+    const delay = deleting ? 45 : text.length === current.length ? 1500 : 95;
+    const t = setTimeout(() => {
+      if (!deleting && text.length < current.length) setText(current.slice(0, text.length + 1));
+      else if (deleting && text.length > 0) setText(current.slice(0, text.length - 1));
+      else if (!deleting) setDeleting(true);
+      else {
+        setDeleting(false);
+        setIndex((i) => (i + 1) % ROLES.length);
       }
-    }, speed);
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, deleting, index, reduce]);
 
-    return () => clearTimeout(timeout);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, isDeleting, index]);
+  return text;
+}
+
+export default function Hero() {
+  const reduce = useReducedMotion();
+  const typed = useTyped(reduce);
+
+  const fade = (i) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 * i },
+  });
 
   return (
-    <section id="hero" className="hero-section">
-      <motion.div
-        className="hero-card"
-        variants={container}
-        initial="hidden"
-        animate="show"
-      >
-        {/* Text */}
-        <div className="hero-text">
-          <motion.p className="intro" variants={item}>
-            Hello, I'm
+    <section id="hero" className="hero">
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <motion.p className="hero-hey" {...fade(0)}>
+            Hey there
           </motion.p>
-          <motion.h1 variants={item}>
-            <strong>Navneet Kishan Srinivasan</strong>
+
+          <motion.h1 className="hero-name" {...fade(1)}>
+            <span className="hero-serif">I'm</span> <span className="hero-sans">Navneet.</span>
+            <span className="sr-only"> Navneet Kishan Srinivasan</span>
           </motion.h1>
-          <motion.p className="subtitle" variants={item}>
-            <span className="typed-text">{text}</span>
-            {!prefersReducedMotion && <span className="cursor" />}
+
+          <motion.p className="hero-role" {...fade(2)} aria-label={`I'm a ${ROLES.join(", ")}`}>
+            <span className="hero-serif" aria-hidden="true">and I'm a&nbsp;</span>
+            <span className="hero-typed" aria-hidden="true">{typed}</span>
+            {!reduce && <span className="hero-caret" aria-hidden="true" />}
           </motion.p>
-          <motion.p className="hero-summary" variants={item}>
-            MSc Data Science student at FAU Erlangen-Nürnberg, working on machine
-            learning for medical imaging and secure healthcare software.
+
+          <motion.p className="hero-about" {...fade(3)}>
+            I'm doing my MSc in Data Science at FAU Erlangen-Nürnberg, where I work on machine
+            learning for medical imaging and on healthcare software that keeps people's data safe.
           </motion.p>
-          <motion.div className="hero-buttons" variants={item}>
-            <a
-              className="primary"
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a
-              className="secondary"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({
-                  behavior: prefersReducedMotion ? "auto" : "smooth",
-                });
-              }}
-            >
-              Contact
-            </a>
-          </motion.div>
+
+          <motion.ul className="hero-location" aria-label="Locations: Erlangen, Munich, Bengaluru" {...fade(4)}>
+            <li className="hero-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path
+                  fill="currentColor"
+                  d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
+                />
+              </svg>
+            </li>
+            {["Erlangen", "Munich", "Bengaluru"].map((city) => (
+              <li key={city}>{city}</li>
+            ))}
+          </motion.ul>
         </div>
 
-        {/* Profile Image */}
-        <motion.div className="hero-image" variants={item}>
-          <img src={profilePic} alt="Navneet Kishan Srinivasan" width="250" height="250" />
+        <motion.div
+          className="hero-photo"
+          initial={{ opacity: 0, scale: reduce ? 1 : 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+        >
+          <img src={profilePic} alt="Portrait of Navneet Kishan Srinivasan" width="320" height="320" />
         </motion.div>
-
-        {/* Vertical Social Icons */}
-        <motion.div className="hero-icons-vertical" variants={item}>
-          {[
-            { href: "https://github.com/NavneetKishanS", icon: "github", label: "GitHub" },
-            { href: "https://www.linkedin.com/in/navneet-kishan-s/", icon: "linkedin", label: "LinkedIn" },
-            { href: "https://www.kaggle.com/navneetkishans", icon: "kaggle", label: "Kaggle" },
-            {
-              href: "https://www.researchgate.net/profile/Navneet-Kishan-Srinivasan",
-              icon: "researchgate",
-              label: "ResearchGate",
-            },
-          ].map(({ href, icon, label }) => (
-            <motion.a
-              key={icon}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.18, rotate: -4 }}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 12 }}
-            >
-              <img
-                src={`https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/${icon}.svg`}
-                alt={label}
-              />
-            </motion.a>
-          ))}
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

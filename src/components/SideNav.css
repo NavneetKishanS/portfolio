@@ -1,0 +1,93 @@
+.sidenav {
+  position: fixed;
+  right: clamp(10px, 1.6vw, 26px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  font-family: var(--font-mono);
+}
+
+.sidenav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sidenav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 9px 0 9px 14px; /* generous hit area around a thin line */
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.sidenav-tick {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-text-muted);
+  opacity: 0.45;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.sidenav-label {
+  /* text only: no box, a soft halo in the page color keeps it legible over the photo */
+  text-shadow: 0 0 8px var(--color-bg), 0 0 2px var(--color-bg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* active section: same length, just highlighted */
+.sidenav a.is-active .sidenav-tick {
+  opacity: 1;
+  background: var(--color-accent);
+}
+
+/* hovering (or tabbing into) the rail reveals every label */
+.sidenav:hover .sidenav-label,
+.sidenav:focus-within .sidenav-label {
+  opacity: 1;
+  transform: none;
+}
+
+.sidenav a:hover .sidenav-tick,
+.sidenav a:focus-visible .sidenav-tick {
+  opacity: 1;
+  background: var(--color-accent);
+}
+
+.sidenav a:hover .sidenav-label,
+.sidenav a.is-active .sidenav-label {
+  color: var(--color-accent);
+}
+
+.sidenav a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* not enough room beside the content, or no hover (touch): hide it */
+@media (max-width: 1100px), (hover: none) {
+  .sidenav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav-tick, .sidenav-label {
+    transition: none;
+  }
+}

@@ -78,20 +78,53 @@
 
 /* === Responsive Design === */
 @media (max-width: 768px) {
+  /* Compact phone header: name + theme toggle on one row, links on a single
+     swipeable row below (instead of wrapping onto three rows). */
   .custom-navbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo toggle"
+      "nav nav";
+    align-items: center;
+    row-gap: 4px;
+    padding: 10px 14px 6px;
+    margin: 12px;
     position: static;
   }
 
+  .navbar-left {
+    grid-area: logo;
+  }
+
+  .navbar-right {
+    grid-area: toggle;
+  }
+
   .navbar-center {
-    flex-wrap: wrap;
-    gap: 1rem;
+    grid-area: nav;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin: 0 -10px; /* cancels the links' 10px padding so "About" lines up with the name */
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* fade the right edge so it reads as swipeable */
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+
+  .navbar-center::-webkit-scrollbar {
+    display: none;
   }
 
   .navbar-center a {
-    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* comfortable tap target */
+    padding: 0 10px;
+    font-size: 0.92rem;
+    white-space: nowrap;
   }
 }
