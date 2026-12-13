@@ -218,36 +218,11 @@
   gap: 12px;
 }
 
-/* CTA labels sit on the glass panel (see Glassmorphism.jsx), above its layers. */
-.hero-btn {
-  position: relative;
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 128px;
-  min-height: 52px;
-  padding: 0 32px;
-  border-radius: 16px;
-  font-family: var(--hero-font-body);
-  font-size: 1.02rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-}
-
-[data-theme="light"] .hero-btn {
-  color: #0f1c33;
-  text-shadow: none;
-}
-
-.hero-btn:focus-visible,
 .hero-socials a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
 
 /* Socials: monochrome glyphs painted with the text colour, so they invert with the theme. */
 .hero-socials {
