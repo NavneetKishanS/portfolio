@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import profilePic from "../assets/profile.png";
 import "./Hero.css";
@@ -50,9 +50,48 @@ export default function Hero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, isDeleting, index]);
 
+  // Cursor-reactive spotlight + tiny photo parallax. Mouse only, skipped for
+  // touch and reduced-motion. Writes CSS variables, so no React re-renders.
+  const cardRef = useRef(null);
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || prefersReducedMotion) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    let frame = 0;
+    let pos = null;
+    const apply = () => {
+      frame = 0;
+      if (!pos) return;
+      card.style.setProperty("--mx", `${pos.x}px`);
+      card.style.setProperty("--my", `${pos.y}px`);
+      card.style.setProperty("--px", ((pos.x / pos.w) * 2 - 1).toFixed(3));
+      card.style.setProperty("--py", ((pos.y / pos.h) * 2 - 1).toFixed(3));
+    };
+    const onMove = (e) => {
+      const r = card.getBoundingClientRect();
+      pos = { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+      card.classList.add("is-tracking");
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    const onLeave = () => {
+      card.classList.remove("is-tracking");
+      card.style.setProperty("--px", "0");
+      card.style.setProperty("--py", "0");
+    };
+    card.addEventListener("pointermove", onMove);
+    card.addEventListener("pointerleave", onLeave);
+    return () => {
+      card.removeEventListener("pointermove", onMove);
+      card.removeEventListener("pointerleave", onLeave);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section id="hero" className="hero-section">
       <motion.div
+        ref={cardRef}
         className="hero-card"
         variants={container}
         initial="hidden"

@@ -338,3 +338,48 @@
 .hero-icons-vertical a:focus-visible img {
   opacity: 1;
 }
+
+/* === Cursor-reactive glow (mouse only; JS skips touch / reduced motion) === */
+.hero-card {
+  position: relative;
+  --px: 0;
+  --py: 0;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 11%, transparent),
+    transparent 70%
+  );
+  transition: opacity 400ms ease;
+}
+
+.hero-card.is-tracking::before {
+  opacity: 1;
+}
+
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-image img {
+  transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 6px), 0);
+  transition: transform 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card::before {
+    display: none;
+  }
+  .hero-image img {
+    transform: none;
+  }
+}
