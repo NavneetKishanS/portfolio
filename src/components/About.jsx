@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { FaPause, FaPlay } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import avatarPic from "../assets/avatar.webp";
+import speakerPic from "../assets/speaker.webp";
 import useAvatarTravel from "./useAvatarTravel";
 import aboutImages from "../data/aboutImages.json";
 import aboutText from "../data/aboutText.json";
@@ -91,11 +91,7 @@ export default function About() {
       <h2 className="sr-only">About</h2>
       <div className="about-intro">
         <div className="about-avatar" data-avatar-slot>
-          {!travel && (
-            <div className="avatar-backdrop">
-              <img src={avatarPic} alt="" />
-            </div>
-          )}
+          {!travel && <img className="speaker-figure" src={speakerPic} alt="" />}
         </div>
         <p className="about-statement" ref={statementRef}>
           {STATEMENT_WORDS.map(({ word, accent, index }, i) =>

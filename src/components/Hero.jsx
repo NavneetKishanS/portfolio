@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import {
   motion,
   useAnimationFrame,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -9,6 +10,7 @@ import {
 } from "framer-motion";
 import profilePic from "../assets/profile.png";
 import avatarPic from "../assets/avatar.webp";
+import speakerPic from "../assets/speaker.webp";
 import useAvatarTravel from "./useAvatarTravel";
 import { useIntroDone } from "./introState";
 import GlassButton from "./GlassButton";
@@ -91,7 +93,7 @@ export default function Hero() {
   const exitStyle = reduce ? undefined : { opacity: exitOpacity, scale: exitScale };
 
   // As the page scrolls, the photo shrinks into the slot beside the About
-  // statement and cross-fades into the illustrated version
+  // statement where the circle falls away and leaves the illustrated speaker
   const { travel, wide } = useAvatarTravel();
   const photoRef = useRef(null);
   const travelX = useMotionValue(0);
@@ -101,6 +103,13 @@ export default function Hero() {
   const zoom = useTransform(progress, [0, 1], [1, AVATAR_ZOOM]);
   const avatarOpacity = useMotionValue(0);
   const travelOpacity = useMotionValue(1);
+  // 0 → 1 as the circle opens up around the speaker
+  const release = useMotionValue(0);
+  const frameOpacity = useTransform(avatarOpacity, (a) => (a < 1 ? 1 : 0));
+  const discOpacity = useTransform(() => avatarOpacity.get() * (1 - release.get()));
+  // from the photo's own circle to past the figure's corners
+  const radius = useTransform(release, [0, 1], [29.4, 100]);
+  const reveal = useMotionTemplate`circle(${radius}% at 42.1% 24.3%)`;
 
   // measured every frame, so late fonts and resizes cannot leave it off target
   useAnimationFrame(() => {
@@ -113,6 +122,7 @@ export default function Hero() {
     let size = 1;
     let opacity = 1;
     let landed = 1;
+    let open = 0;
     if (travel && photo && slot) {
       const from = pageCentre(photo);
       const to = pageCentre(slot);
@@ -127,6 +137,7 @@ export default function Hero() {
         dy = (to.y - from.y) * ease(linear, 0, 0.85);
         size = 1 + (fit - 1) * ease(linear, 0, 0.7);
         cartoon = ease(t, 0.3, 0.75);
+        open = ease(linear, 0.72, 1);
         landed = ease(linear, 0.78, 1);
       } else {
         // one column: there is no way round the text, so the photo slips behind
@@ -137,6 +148,7 @@ export default function Hero() {
         size = 1 + (fit - 1) * ease(linear, 0, 0.35);
         opacity = 1 - 0.85 * (ease(linear, 0, 0.2) - ease(linear, 0.75, 1));
         cartoon = ease(linear, 0.4, 0.8);
+        open = ease(linear, 0.78, 1);
       }
     }
     travelX.set(dx);
@@ -146,6 +158,7 @@ export default function Hero() {
     slot?.parentElement.style.setProperty("--landed", landed);
     progress.set(t);
     avatarOpacity.set(cartoon);
+    release.set(open);
   });
 
   // Entrance choreography, in order: label -> name lines rise -> photo opens ->
@@ -244,6 +257,7 @@ export default function Hero() {
             }}>
             <motion.div
               className="hero-photo-frame"
+              style={{ opacity: travel ? frameOpacity : 1 }}
               initial={{ clipPath: reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
               animate={{ clipPath: ready || reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
               transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
@@ -259,13 +273,19 @@ export default function Hero() {
                   transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
                 />
                 <PhotoPeek src={avatarPic} photo={profilePic} />
-                {travel && (
-                  <motion.div className="hero-photo-avatar avatar-backdrop" style={{ opacity: avatarOpacity }}>
-                    <img src={avatarPic} alt="" />
-                  </motion.div>
-                )}
               </motion.div>
             </motion.div>
+            {travel && (
+              <>
+                <motion.div className="hero-photo-disc avatar-backdrop" style={{ opacity: discOpacity }} />
+                <motion.img
+                  className="speaker-figure"
+                  src={speakerPic}
+                  alt=""
+                  style={{ opacity: avatarOpacity, clipPath: reveal }}
+                />
+              </>
+            )}
           </motion.div>
         </div>
 

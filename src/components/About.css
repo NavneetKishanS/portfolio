@@ -17,28 +17,30 @@
   margin-bottom: clamp(40px, 6vw, 72px);
 }
 
+/* The slot is the circle the photo lands in, around the face. The speaker
+   cut-out overhangs it, and the margins make room for that. */
 .about-avatar {
-  width: clamp(120px, 14vw, 180px);
+  --d: clamp(112px, 13vw, 170px);
+  position: relative;
+  width: var(--d);
   aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
+  margin: 0 calc(var(--d) * 0.4) calc(var(--d) * 0.89) calc(var(--d) * 0.15);
 }
 
-.about-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.45);
-  transform-origin: 50% 44%;
+/* sized and placed so the face sits in the middle of that circle */
+.about-avatar .speaker-figure,
+.hero-photo .speaker-figure {
+  position: absolute;
+  top: 5.4%;
+  left: -15.3%;
+  width: 155%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 776 / 920;
+  pointer-events: none;
 }
 
-.about-avatar .avatar-backdrop {
-  width: 100%;
-  height: 100%;
-}
-
-/* The cartoon is cut out, so it gets a solid tinted disc: opaque, so the real
+/* A solid tinted disc behind the cut-out while it arrives: opaque, so the real
    photo underneath does not show through during the cross-fade */
 .avatar-backdrop {
   background:
@@ -228,17 +230,17 @@
 
 /* === Mobile: photo first, then the text === */
 @media (max-width: 768px) {
-  /* the statement wraps round the photo: a few words beside it, the rest below */
+  /* the speaker sits centred above the statement, which gets the full width */
   .about-intro {
-    display: flow-root;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
 
   .about-avatar {
-    float: left;
-    width: 104px;
-    margin: 4px 14px 4px 0;
-    shape-outside: circle(50%);
-    shape-margin: 12px;
+    --d: 104px;
+    align-self: center;
+    flex: none;
   }
 
   .about-section {
