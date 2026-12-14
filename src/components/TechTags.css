@@ -1,0 +1,30 @@
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 7px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text);
+}
+
+.tech-tags img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.detail-hero-text .tech-tags {
+  margin-bottom: 16px;
+}

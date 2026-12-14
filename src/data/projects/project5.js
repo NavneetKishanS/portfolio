@@ -1,8 +1,9 @@
 const project5 = {
   id: "project5",
   slug: "rabin-cryptosystem",
-  title: "Rabin Cryptosystem and Rabin Digital Signature Algorithm",
+  title: "Rabin Cryptosystem: Factorisation-Based Public-Key Encryption and Digital Signatures",
   dates: "May 2024 – Jun 2024",
+  summary: "Factorisation-hard encryption and signatures using Blum primes and the Chinese Remainder Theorem.",
   description: [
     "Developed an advanced cryptographic system implementing the Rabin Cryptosystem and Digital Signature Algorithm using Python and SageMath.",
     "Utilized asymmetric encryption based on the computational hardness of integer factorization, generating Blum primes and secure key pairs.",

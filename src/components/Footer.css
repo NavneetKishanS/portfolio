@@ -55,3 +55,9 @@
 .site-footer {
   padding-bottom: 88px;
 }
+
+/* its own line under the rest */
+.site-footer-agent {
+  flex-basis: 100%;
+  text-align: center;
+}

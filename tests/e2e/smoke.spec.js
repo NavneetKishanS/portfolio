@@ -2,6 +2,15 @@ const { test, expect } = require("@playwright/test");
 
 const SECTIONS = ["about", "experience", "education", "projects", "contact"];
 const PROJECT_SLUGS = [
+  "trust-lens",
+  "openup",
+  "cathlab-companion",
+  "pm-kompass",
+  "pathnet",
+  "mend",
+  "paperlens",
+  "mri-reconstruction",
+  "encryptic",
   "medledger",
   "safari-simulation",
   "labyrinth",
@@ -72,6 +81,15 @@ test.describe("site with reduced motion", () => {
     await expect(page.locator("#contact")).toBeInViewport({ ratio: 0.05 });
   });
 
+  test("See all link opens the full project list", async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto("/");
+    await page.getByRole("link", { name: `See all ${PROJECT_SLUGS.length} projects` }).click();
+    await expect(page).toHaveURL(/#\/projects$/);
+    await expect(page.locator(".all-projects .project-card")).toHaveCount(PROJECT_SLUGS.length);
+    expect(errors).toEqual([]);
+  });
+
   for (const slug of PROJECT_SLUGS) {
     test(`project page /#/project/${slug} renders`, async ({ page }) => {
       const errors = collectErrors(page);
@@ -102,6 +120,9 @@ test.describe("site with reduced motion", () => {
     expect(jsonLd["@type"]).toBe("Person");
     const llms = await request.get("/llms.txt");
     expect(llms.ok()).toBeTruthy();
+    for (const file of ["/sitemap.xml", "/llms-full.txt", "/projects/", "/projects/trust-lens/"]) {
+      expect((await request.get(file)).ok(), file).toBeTruthy();
+    }
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBeTruthy();
   });

@@ -15,6 +15,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import SideNav from "./components/SideNav";
+import AllProjects from "./components/AllProjects";
 import ProjectDetail from "./components/ProjectDetail";
 
 function Home() {
@@ -45,6 +46,7 @@ function App() {
       <HashRouter>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<AllProjects />} />
           <Route path="/project/:slug" element={<ProjectDetail />} />
         </Routes>
       </HashRouter>
