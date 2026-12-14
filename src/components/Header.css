@@ -9,23 +9,65 @@
   padding: 12px 24px;
   margin: 20px auto;
   max-width: 1240px;
-  background: var(--color-surface);
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  /* Glass recipe adapted from ui-layouts' Glassmorphism: a clear blurred
+     pane, inset highlights on two edges and a soft outer glow. */
+  --glass-fill: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-ring: rgba(20, 22, 26, 0.08);
+  --glass-drop: rgba(17, 24, 39, 0.12);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-ring);
+  border-radius: 999px;
+  box-shadow:
+    inset 3px 3px 3px 0 var(--glass-edge),
+    inset -3px -3px 3px 0 var(--glass-edge),
+    0 4px 16px var(--glass-drop),
+    0 0 24px rgba(255, 255, 255, 0.1);
   transition: background var(--transition-base), box-shadow var(--transition-base), color var(--transition-base);
   font-family: var(--font-primary);
   font-weight: 500;
   letter-spacing: 0.2px;
 }
 
+[data-theme="dark"] .custom-navbar {
+  --glass-fill: rgba(10, 12, 18, 0.2);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-ring: rgba(255, 255, 255, 0.12);
+  --glass-drop: rgba(0, 0, 0, 0.5);
+}
+
+/* The blur sits on its own layer so the filter can bend the backdrop
+   without bending the links */
+.nav-ripple {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nav-ripple span {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(6px) saturate(180%);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
+  filter: url(#nav-ripple-filter);
+}
+
+/* With so little tint, a soft halo keeps text readable over busy content */
+.custom-navbar .navbar-logo,
+.custom-navbar .navbar-center a {
+  text-shadow: 0 0 10px var(--color-bg), 0 0 3px var(--color-bg);
+}
+
 /* === Left Section (Logo) === */
 .navbar-left .navbar-logo {
+  /* Handwritten, like a signature */
+  font-family: "Caveat", cursive;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
+  line-height: 1;
   color: var(--color-text);
   letter-spacing: 0.3px;
 }
@@ -36,17 +78,16 @@
   gap: 1.75rem;
 }
 
-/* Monospace nav links echo the terminal/"whoami" identity used in About */
 .navbar-center a {
   position: relative;
   text-decoration: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-weight: 600;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
   transition: color var(--transition-fast), background var(--transition-fast);
   padding: 6px 12px;
   border-radius: 6px;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   letter-spacing: 0.3px;
 }
 
@@ -57,6 +98,11 @@
 
 .navbar-center a.active {
   color: var(--color-accent);
+}
+
+/* Muted grey disappears when bright content passes behind the glass */
+[data-theme="dark"] .navbar-center a:not(.active):not(:hover) {
+  color: #d5d8e0;
 }
 
 .nav-underline {
@@ -91,11 +137,11 @@
     gap: 0.25rem;
   }
   .navbar-center a {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     padding: 6px 9px;
   }
   .navbar-left .navbar-logo {
-    font-size: 1.1rem;
+    font-size: 1.55rem;
   }
 }
 
@@ -112,6 +158,7 @@
     padding: 12px 14px 10px;
     margin: 12px auto;
     top: 8px;
+    border-radius: 26px;
     transition: transform 0.3s ease, background var(--transition-base),
       box-shadow var(--transition-base);
   }
@@ -127,7 +174,7 @@
 
   .navbar-left .navbar-logo {
     display: block;
-    font-size: 1.05rem;
+    font-size: 1.65rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -158,7 +205,7 @@
 
   .navbar-center a {
     flex: 0 0 auto;
-    font-size: 0.875rem;
+    font-size: 0.94rem;
     padding: 8px 14px;
     border-radius: 999px;
     min-height: 44px;

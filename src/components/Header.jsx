@@ -74,8 +74,19 @@ export default function Header() {
 
   return (
     <header className={`custom-navbar${hidden ? " nav-hidden" : ""}`}>
+      {/* Ripple from ui-layouts' Glassmorphism: the blurred backdrop is
+          displaced by low-frequency noise */}
+      <span className="nav-ripple" aria-hidden="true">
+        <span />
+      </span>
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+        <filter id="nav-ripple-filter" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.003 0.007" numOctaves="1" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="200" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <div className="navbar-left">
-        <span className="navbar-logo">Navneet Kishan S.</span>
+        <span className="navbar-logo">Navneet Kishan</span>
       </div>
       <nav className="navbar-center" ref={navRef} aria-label="Sections">
         {NAV_LINKS.map(({ id, label }) => (

@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import profilePic from "../assets/profile.png";
 import { useIntroDone } from "./introState";
 import GlassButton from "./GlassButton";
+import HeroParticles from "./HeroParticles";
 import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
@@ -83,6 +84,7 @@ export default function Hero() {
 
   return (
     <section id="hero" className="hero">
+      <HeroParticles />
       <div className="hero-inner">
         <div className="hero-copy">
           <motion.p className="hero-hey" {...rise(0)}>
@@ -136,7 +138,9 @@ export default function Hero() {
           </motion.ul>
 
           <div className="hero-actions">
-          <motion.div className="hero-cta" {...rise(6)}>
+          <SocialLinks className="hero-socials hero-socials-inline" motionProps={rise(6)} />
+
+          <motion.div className="hero-cta" {...rise(7)}>
             <GlassButton href={CV_URL} external variant="primary">
               CV
             </GlassButton>
@@ -150,8 +154,6 @@ export default function Hero() {
               Contact
             </GlassButton>
           </motion.div>
-
-          <SocialLinks className="hero-socials hero-socials-inline" motionProps={rise(7)} />
           </div>
         </div>
 
