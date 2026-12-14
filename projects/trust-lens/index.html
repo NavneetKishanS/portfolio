@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustLens: Evidence-Backed Clinical AI and Research Knowledge Graph | Navneet Kishan Srinivasan</title>
+<meta name="description" content="Citation-grounded clinical summaries, checked by a deterministic critic and LLM entailment tests.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/trust-lens/">
+<meta property="og:title" content="TrustLens: Evidence-Backed Clinical AI and Research Knowledge Graph | Navneet Kishan Srinivasan">
+<meta property="og:description" content="Citation-grounded clinical summaries, checked by a deterministic critic and LLM entailment tests.">
+<meta property="og:url" content="https://navneetkishan.me/projects/trust-lens/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/trustlens.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"TrustLens: Evidence-Backed Clinical AI and Research Knowledge Graph","description":"Citation-grounded clinical summaries, checked by a deterministic critic and LLM entailment tests.","url":"https://navneetkishan.me/projects/trust-lens/","keywords":"python, fastapi, react","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>TrustLens: Evidence-Backed Clinical AI and Research Knowledge Graph</h1>
+<p>Nov 2026 · python, fastapi, react</p>
+<p><a href="/#/project/trust-lens">Open the interactive page</a> · <a href="https://github.com/NavneetKishanS/trust-lens">Source code</a> · <a href="https://trustlens-site.vercel.app">Project site</a> · <a href="https://trustlens-eta-self.vercel.app">Live demo</a></p>
+<h2>Overview</h2>
+<ul><li>An evidence-backed AI system over health records and research papers, for patients, physicians and researchers.</li><li>SQL and rules decide; the LLM only extracts and phrases, and its output is checked before it is trusted.</li><li>Built by a three-person team at the Healthcare Hackathon Bayern in Erlangen. A research prototype on synthetic (Synthea) data, not a medical device.</li></ul>
+<h2>Clinical summaries</h2><ul><li>SQL-computed facts (lab trends, medications, encounters, care plans), with every generated sentence citing fact IDs.</li><li>Two-stage verification: a deterministic critic checks numbers, dates and medical terms, then an LLM tests entailment.</li><li>Human review for flagged output and new patient-reported symptoms, with rule-based red-flag escalation.</li></ul>
+<h2>Research engine</h2><ul><li>Knowledge graph built from 332 Europe PMC abstracts with establish, critique and sanity-check stages.</li><li>Relations require a verbatim quote; accepted edges are labelled consistent, contested or single-source.</li><li>Guarded text-to-SQL: sqlglot parsing, whitelisted de-identified views, aggregate results and suppression of counts under 5.</li></ul>
+<h2>Governance</h2><ul><li>Source lineage with model and prompt hash.</li><li>SHA-256 hash-chained, tamper-evident audit log.</li></ul>
+<h2>Stack</h2><p>Python, FastAPI, Pydantic, Exasol (DuckDB fallback), Claude on Amazon Bedrock, sqlglot, Next.js, React, TypeScript, pytest, GitHub Actions and Vercel.</p>
+</main>
+</body>
+</html>

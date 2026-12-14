@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenUp: A Trust-Gated Voice Virtual Patient for Clinical History-Taking Simulation | Navneet Kishan Srinivasan</title>
+<meta name="description" content="Real-time ASR–LLM–TTS pipeline with a trust-gated state machine controlling what is disclosed.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/openup/">
+<meta property="og:title" content="OpenUp: A Trust-Gated Voice Virtual Patient for Clinical History-Taking Simulation | Navneet Kishan Srinivasan">
+<meta property="og:description" content="Real-time ASR–LLM–TTS pipeline with a trust-gated state machine controlling what is disclosed.">
+<meta property="og:url" content="https://navneetkishan.me/projects/openup/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/openup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"OpenUp: A Trust-Gated Voice Virtual Patient for Clinical History-Taking Simulation","description":"Real-time ASR–LLM–TTS pipeline with a trust-gated state machine controlling what is disclosed.","url":"https://navneetkishan.me/projects/openup/","keywords":"python","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>OpenUp: A Trust-Gated Voice Virtual Patient for Clinical History-Taking Simulation</h1>
+<p>Nov 2026 · python</p>
+<p><a href="/#/project/openup">Open the interactive page</a> · <a href="https://github.com/thienthu149/OpenUp">Source code</a></p>
+<h2>Overview</h2>
+<ul><li>A real-time voice virtual patient for practising clinical history-taking. Facts surface only when asked, and sensitive ones only once trust is earned.</li><li>Built with a team at hackaTUM 2026 for the Avelios Virtual Interview Patient challenge.</li><li>A practice prototype with fictional cases that have not been clinically reviewed.</li></ul>
+<h2>Voice pipeline</h2><ul><li>Asyncio engine: Silero VAD, faster-whisper, disclosure gate, LLM and sentence-level streaming TTS, over WebSocket to the browser.</li><li>Speculative turn-taking drafts the reply after 250 ms of silence and commits at 900 ms; barge-in cancels generation.</li><li>About 1 s median to first sound in spoken sessions with local models on an M5 Pro.</li></ul>
+<h2>Disclosure and grounding</h2><ul><li>A deterministic state machine with intent matching and a 0–100 trust score decides what is shared. The LLM only phrases.</li><li>Unanswerable medical questions bypass the model; unsupported symptoms, drugs or numbers are blocked before speech.</li></ul>
+<h2>Models and behaviour sensing</h2><ul><li>gpt-4o-mini and ElevenLabs, falling back to Ollama (gemma3:4b) and Piper, under call, token and character budgets.</li><li>Opt-in sensing of voice loudness, pitch, pace and facial expression, which feeds the debrief.</li></ul>
+<h2>Frontend</h2><p>Vanilla JavaScript with three.js avatars, an OSCE-style mark sheet, structured JSON history export and an in-browser case builder.</p>
+</main>
+</body>
+</html>

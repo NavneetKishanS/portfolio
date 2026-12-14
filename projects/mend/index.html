@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend: Self-Healing Data Pipeline Agent | Navneet Kishan Srinivasan</title>
+<meta name="description" content="Deterministically orchestrated LLM agent with self-critique and hash-bound human approval.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/mend/">
+<meta property="og:title" content="Mend: Self-Healing Data Pipeline Agent | Navneet Kishan Srinivasan">
+<meta property="og:description" content="Deterministically orchestrated LLM agent with self-critique and hash-bound human approval.">
+<meta property="og:url" content="https://navneetkishan.me/projects/mend/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/mend.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Mend: Self-Healing Data Pipeline Agent","description":"Deterministically orchestrated LLM agent with self-critique and hash-bound human approval.","url":"https://navneetkishan.me/projects/mend/","keywords":"python, react","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>Mend: Self-Healing Data Pipeline Agent</h1>
+<p>Sep 2026 · python, react</p>
+<p><a href="/#/project/mend">Open the interactive page</a> · <a href="https://github.com/NavneetKishanS/self-healing-data-pipeline">Source code</a></p>
+<h2>Overview</h2>
+<ul><li>An agent that detects schema drift in data pipelines, diagnoses the root cause, critiques its own fix and waits for human approval before changing data.</li><li>Team project designed to avoid the unbounded loops common in naive LLM agents.</li></ul>
+<h2>Architecture</h2><ul><li>Python enforces a fixed 11-step incident workflow; the LLM is a bounded reasoning component, never the scheduler.</li><li>Zero-token detection: every batch is type-validated on arrival with no model call.</li><li>Diagnosis and adversarial critique run as separate calls; disagreement halts the run.</li><li>Approval is bound to the incident ID and a cryptographic hash of the exact fix.</li></ul>
+<h2>Reliability</h2><ul><li>At most 8 tool calls and 3 model calls per incident.</li><li>Three terminal states: fixed, needs_human and gave_up.</li><li>Fixes apply to an isolated copy, and reruns re-validate row counts and schema.</li></ul>
+<h2>Agent memory</h2><ul><li>Episodic incident memory plus a procedural graph.</li><li>Verified repairs become fast paths on a cheaper model tier; rejected fixes are pruned.</li></ul>
+<h2>Stack</h2><p>Python, Flask, OpenRouter, AG-UI and CopilotKit, Auth0, Slack approvals, Exa retrieval and pytest.</p>
+</main>
+</body>
+</html>

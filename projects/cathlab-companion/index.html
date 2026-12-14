@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CathLab Companion: A Simulation-Trained Vision-Language-Action System for Robotic Instrument Handover | Navneet Kishan Srinivasan</title>
+<meta name="description" content="Vision-language step tracking and a simulation-trained policy loop for robotic instrument handover.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/cathlab-companion/">
+<meta property="og:title" content="CathLab Companion: A Simulation-Trained Vision-Language-Action System for Robotic Instrument Handover | Navneet Kishan Srinivasan">
+<meta property="og:description" content="Vision-language step tracking and a simulation-trained policy loop for robotic instrument handover.">
+<meta property="og:url" content="https://navneetkishan.me/projects/cathlab-companion/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/cathlab_companion.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"CathLab Companion: A Simulation-Trained Vision-Language-Action System for Robotic Instrument Handover","description":"Vision-language step tracking and a simulation-trained policy loop for robotic instrument handover.","url":"https://navneetkishan.me/projects/cathlab-companion/","keywords":"python, pytorch, fastapi","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>CathLab Companion: A Simulation-Trained Vision-Language-Action System for Robotic Instrument Handover</h1>
+<p>Oct 2026 · python, pytorch, fastapi</p>
+<p><a href="/#/project/cathlab-companion">Open the interactive page</a> · <a href="https://github.com/Rakeshdharan/vla-cathlab-companion">Source code</a> · <a href="https://cathlab-companion-site.vercel.app">Project site</a></p>
+<h2>Overview</h2>
+<ul><li>A learning robot assistant for the cardiac cath lab: it follows the procedure and has the next instrument ready before anyone asks.</li><li>Team project for the Siemens Healthineers challenge C2 (Teach the Robot) at the AI and Robotics Hackathon 2026, Erlangen.</li><li>I worked on the awareness engine: a procedure model, vision-language step tracking and a propose-and-confirm assistant.</li><li>Research prototype, simulation only. Not a medical device.</li></ul>
+<h2>How it works</h2><ul><li>Camera frames go to a vision-language model, which tracks the procedure step.</li><li>A state machine picks the next instrument, so the robot never offers an object it was not trained on.</li><li>The robot asks first and hands over only after a confirmation.</li></ul>
+<h2>Learning loop</h2><ul><li>Expert demonstrations become versioned robot skills through simulation.</li><li>Failures drive 48 targeted episodes for retraining, and a new model is released only if it passes a statistical gate.</li><li>A 24-cell cross-physics benchmark measures how policies transfer between simulators.</li></ul>
+<h2>Measured results</h2><ul><li>The scripted expert succeeds in all tested engines; the best in-domain SmolVLA reaches 43%, and 38% on robosuite.</li><li>Policies trained in one engine transfer poorly to others.</li><li>On synthetic clips the step engine ends on the right step for 8 of 13.</li></ul>
+</main>
+</body>
+</html>

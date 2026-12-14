@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNN Path Planning: Comparative Analysis of Data-Driven and Classical Search Algorithms | Navneet Kishan Srinivasan</title>
+<meta name="description" content="GraphSAGE node saliency guiding A* search, tested for zero-shot transfer to larger grids.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/gnn-path-planning/">
+<meta property="og:title" content="GNN Path Planning: Comparative Analysis of Data-Driven and Classical Search Algorithms | Navneet Kishan Srinivasan">
+<meta property="og:description" content="GraphSAGE node saliency guiding A* search, tested for zero-shot transfer to larger grids.">
+<meta property="og:url" content="https://navneetkishan.me/projects/gnn-path-planning/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/gnn_project_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"GNN Path Planning: Comparative Analysis of Data-Driven and Classical Search Algorithms","description":"GraphSAGE node saliency guiding A* search, tested for zero-shot transfer to larger grids.","url":"https://navneetkishan.me/projects/gnn-path-planning/","keywords":"python, pytorch, pyg","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>GNN Path Planning: Comparative Analysis of Data-Driven and Classical Search Algorithms</h1>
+<p>Oct 2025 – Jan 2026 · python, pytorch, pyg</p>
+<p><a href="/#/project/gnn-path-planning">Open the interactive page</a></p>
+<h2>Overview</h2>
+<ul><li>Built an end-to-end path planning pipeline using GraphSAGE-based GNNs to learn node-level path saliency from randomized grid environments and A* reference solutions.</li><li>Compared classical A* search with learning-guided approaches, including greedy neural decoding and a hybrid “Neural A*” method that integrates GNN predictions into heuristic search.</li><li>Evaluated planner reliability, search efficiency, and zero-shot generalization across larger grid sizes, highlighting trade-offs between learned heuristics and classical optimal search methods</li></ul>
+<h2>Method</h2><ul><li>Randomised obstacle maps with A* reference solutions, converted to graphs.</li><li>A GraphSAGE network predicts node-level path saliency.</li><li>Two inference modes: greedy decoding, and a hybrid Neural A* that adds the learned signal to the A* score.</li></ul>
+<h2>Findings</h2><ul><li>Greedy decoding can be brittle.</li><li>The hybrid keeps the reliability of A* while expanding fewer nodes.</li><li>Per-node accuracy is a poor proxy for reconstructing a feasible path.</li></ul>
+<h2>Generalisation and limits</h2><p>Guidance learned on small grids is transferred zero-shot to much larger ones; results depend on the training distribution and lose theoretical optimality guarantees.</p>
+</main>
+</body>
+</html>

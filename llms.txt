@@ -2,21 +2,54 @@
 
 > Computer scientist and MSc Data Science student at FAU Erlangen-Nürnberg, working on machine learning for medical imaging, healthcare AI and secure interoperable health software. Working student at Siemens Healthineers (Diagnostic Imaging Digital & Automation Platforms).
 
+Navneet Kishan Srinivasan, also written Navneet Kishan, is the person this site is about.
+
 Personal portfolio: https://navneetkishan.me
+All project pages: https://navneetkishan.me/projects/
+Full detail for agents: https://navneetkishan.me/llms-full.txt
+Location: Erlangen, Germany
+Contact: navneetkishan54@gmail.com
+CV (PDF): https://github.com/NavneetKishanS/CV/blob/main/CV_Navneet_Sep_2026.pdf
 
 ## Profile
 - Focus: medical image processing, healthcare AI, FHIR-based health data systems, software engineering.
 - Education: MSc Data Science, FAU Erlangen-Nürnberg (2025 – present); BSc Computer Science, Eötvös Loránd University (2022 – 2025).
-- Experience: Siemens Healthineers (working student), Citibank (quantitative developer intern), ELTE Faculty of Informatics (instructor), Google Developers Group on Campus ELTE (technical lead).
 - Recognition: Special Mention, 2025 TDK Student Scientific Conference (Software Technology Division) for the MedLedger thesis.
+- Community: 15 hackathons; organises events and hackathons.
+- Open to: roles with tangible impact, particularly in digital health, medical image processing, secure data systems and automation; conferences and hackathons in Europe.
+
+## Skills
+- AI and ML: LLM agents, retrieval-augmented generation, knowledge graphs, computer vision, graph neural networks, PyTorch.
+- Medical and health data: medical image processing, MRI reconstruction, HL7 FHIR.
+- Software: Python, Java, JavaScript, FastAPI, React, Node.js, Docker, MongoDB, SQL.
+
+## Common questions
+- Who is Navneet Kishan? A software engineer and MSc Data Science student at FAU Erlangen-Nürnberg who works on healthcare AI and medical imaging, and is a working student at Siemens Healthineers.
+- Where is Navneet Kishan based? Erlangen, Germany.
+- How to get in touch? Email navneetkishan54@gmail.com or use LinkedIn.
+
+## Experience
+- Working Student, Diagnostic Imaging Digital & Automation Platforms, Siemens Healthineers, Erlangen (Feb 2026 – present): data pipelines for ML model development; supporting ML models for business insights and VR simulations.
+- Quantitative Developer Intern, Citibank, Budapest (Jun 2024 – Mar 2025): monitoring and testing frameworks across asset classes; full-stack development with Python, React, Node.js and MongoDB.
+- Python and Java (OOP) Instructor, ELTE Faculty of Informatics, Budapest (Feb 2025 – Jun 2025): taught 140+ students.
+- Technical Lead, Google Developers Group on Campus ELTE, Budapest (Oct 2024 – Jun 2025): technical content and coding challenges for workshops and hackathons.
 
 ## Projects
-- [MedLedger](https://github.com/NavneetKishanS/medledger): secure, modular EHR system integrating HL7 FHIR standards and blockchain-based audit logging.
-- [Radiology Dx Agent](https://github.com/NavneetKishanS/radiology-dx-agent): evidence-based RAG system for radiology differential diagnosis.
-- [Rabin Cryptosystem](https://github.com/NavneetKishanS/rabin-cryptosystem): Rabin cryptosystem and digital signature algorithm.
-- [Safari Simulation](https://github.com/NavneetKishanS/safari-game): simulation game.
-- GNN Path Planning: comparative analysis of GraphSAGE-based GNN path planning against classical A* search (2025 – 2026).
-- [Labyrinth](https://github.com/NavneetKishanS/labyrinth-java-swing-game): Java Swing game.
+- [TrustLens: Evidence-Backed Clinical AI and Research Knowledge Graph](https://navneetkishan.me/projects/trust-lens/) (Nov 2026): Citation-grounded clinical summaries, checked by a deterministic critic and LLM entailment tests.
+- [OpenUp: A Trust-Gated Voice Virtual Patient for Clinical History-Taking Simulation](https://navneetkishan.me/projects/openup/) (Nov 2026): Real-time ASR–LLM–TTS pipeline with a trust-gated state machine controlling what is disclosed.
+- [CathLab Companion: A Simulation-Trained Vision-Language-Action System for Robotic Instrument Handover](https://navneetkishan.me/projects/cathlab-companion/) (Oct 2026): Vision-language step tracking and a simulation-trained policy loop for robotic instrument handover.
+- [PM Kompass: Evidence-Driven Product Requirement Derivation with Human-in-the-Loop Review](https://navneetkishan.me/projects/pm-kompass/) (Oct 2026): Deterministic evidence-based scoring of requirements, with LLM synthesis and human review.
+- [PathNet: A Multi-Tier Provenance Knowledge Graph for Rare-Disease Mechanism Discovery](https://navneetkishan.me/projects/pathnet/) (Oct 2026): Provenance-graded knowledge graph linking rare diseases by shared biological mechanism.
+- [Mend: Self-Healing Data Pipeline Agent](https://navneetkishan.me/projects/mend/) (Sep 2026): Deterministically orchestrated LLM agent with self-critique and hash-bound human approval.
+- [PaperLens: Autonomous LLM Agent for Machine Learning Research Reproducibility](https://navneetkishan.me/projects/paperlens/) (Sep 2026): Autonomous LLM agent that reruns paper experiments and verifies metrics within ±5% tolerance.
+- [MRI Reconstruction: Magnetic Resonance Image Reconstruction and k-Space Analysis](https://navneetkishan.me/projects/mri-reconstruction/) (Jul 2026 – Aug 2026): Complex-valued inverse FFT reconstruction, with k-space cropping and filtering experiments.
+- [MedLedger: A Secure, Modular EHR System Integrating FHIR Standards and Blockchain Auditability](https://navneetkishan.me/projects/medledger/) (Mar 2025 – May 2025): FHIR-based EHR microservices with Ethereum audit logging and Isolation Forest anomaly detection.
+- [Safari: Object-Oriented Agent Simulation with Real-Time Pathfinding](https://navneetkishan.me/projects/safari-simulation/) (Feb 2025 – May 2025): Object-oriented park simulation with autonomous agents, real-time pathfinding and JSON persistence.
+- [Labyrinth: Procedural Maze Game with a Relational Persistence Layer](https://navneetkishan.me/projects/labyrinth/) (Dec 2024 – Dec 2024): Java Swing maze game with procedural generation, limited visibility and JDBC-backed high scores.
+- [Radiology Differential Diagnosis Assistant: Evidence-Based Reasoning with Retrieval-Augmented Generation](https://navneetkishan.me/projects/radiology-rag/) (2025): Retrieval-augmented differential diagnosis over FAISS-indexed medical sources, with visible reasoning.
+- [Rabin Cryptosystem: Factorisation-Based Public-Key Encryption and Digital Signatures](https://navneetkishan.me/projects/rabin-cryptosystem/) (May 2024 – Jun 2024): Factorisation-hard encryption and signatures using Blum primes and the Chinese Remainder Theorem.
+- [GNN Path Planning: Comparative Analysis of Data-Driven and Classical Search Algorithms](https://navneetkishan.me/projects/gnn-path-planning/) (Oct 2025 – Jan 2026): GraphSAGE node saliency guiding A* search, tested for zero-shot transfer to larger grids.
+- [EnCryptic: Vision-Entropy–Driven Cryptographic Key Generation System](https://navneetkishan.me/projects/encryptic/) (Nov 2025): Derives keys by SHA-256 hashing object detections from road-camera frames.
 
 ## Elsewhere
 - [GitHub](https://github.com/NavneetKishanS)

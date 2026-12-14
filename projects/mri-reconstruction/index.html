@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI Reconstruction: Magnetic Resonance Image Reconstruction and k-Space Analysis | Navneet Kishan Srinivasan</title>
+<meta name="description" content="Complex-valued inverse FFT reconstruction, with k-space cropping and filtering experiments.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/mri-reconstruction/">
+<meta property="og:title" content="MRI Reconstruction: Magnetic Resonance Image Reconstruction and k-Space Analysis | Navneet Kishan Srinivasan">
+<meta property="og:description" content="Complex-valued inverse FFT reconstruction, with k-space cropping and filtering experiments.">
+<meta property="og:url" content="https://navneetkishan.me/projects/mri-reconstruction/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/mri_reconstruction.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"MRI Reconstruction: Magnetic Resonance Image Reconstruction and k-Space Analysis","description":"Complex-valued inverse FFT reconstruction, with k-space cropping and filtering experiments.","url":"https://navneetkishan.me/projects/mri-reconstruction/","keywords":"java","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>MRI Reconstruction: Magnetic Resonance Image Reconstruction and k-Space Analysis</h1>
+<p>Jul 2026 – Aug 2026 · java</p>
+<p><a href="/#/project/mri-reconstruction">Open the interactive page</a></p>
+<h2>Overview</h2>
+<ul><li>A complex-valued MRI reconstruction pipeline examining how sampled k-space maps to image-space anatomy.</li><li>Processes a 256 × 256 knee dataset from k-space inspection through inverse Fourier reconstruction.</li><li>A signal-processing study on a single supplied dataset, not a clinical reconstruction system.</li></ul>
+<h2>Reconstruction pipeline</h2><ul><li>Measured data held as paired real and imaginary arrays, with magnitude, log-magnitude and phase views.</li><li>1D and 2D FFT shifts align centred k-space with the transform's indexing convention.</li><li>A 2D inverse FFT reconstructs the complex image, and a forward transform checks the round trip.</li></ul>
+<h2>Frequency and resolution experiments</h2><ul><li>A separable sinc filter, examined in both image space and k-space.</li><li>Outer-line removal compared with central cropping to study the loss of high spatial frequencies.</li><li>64 × 64 central-frequency reconstructions preserved more coherent anatomy than max pooling in this experiment.</li></ul>
+<h2>Implementation</h2><p>Java, Gradle, ImageJ and HDF5.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLens: Autonomous LLM Agent for Machine Learning Research Reproducibility | Navneet Kishan Srinivasan</title>
+<meta name="description" content="Autonomous LLM agent that reruns paper experiments and verifies metrics within ±5% tolerance.">
+<meta name="author" content="Navneet Kishan Srinivasan">
+<link rel="canonical" href="https://navneetkishan.me/projects/paperlens/">
+<meta property="og:title" content="PaperLens: Autonomous LLM Agent for Machine Learning Research Reproducibility | Navneet Kishan Srinivasan">
+<meta property="og:description" content="Autonomous LLM agent that reruns paper experiments and verifies metrics within ±5% tolerance.">
+<meta property="og:url" content="https://navneetkishan.me/projects/paperlens/">
+<meta property="og:image" content="https://navneetkishan.me/images/projects/paperlens.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PaperLens: Autonomous LLM Agent for Machine Learning Research Reproducibility","description":"Autonomous LLM agent that reruns paper experiments and verifies metrics within ±5% tolerance.","url":"https://navneetkishan.me/projects/paperlens/","keywords":"python","contributor":{"@type":"Person","@id":"https://navneetkishan.me/#person","name":"Navneet Kishan Srinivasan","alternateName":"Navneet Kishan","url":"https://navneetkishan.me"}}</script>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#14161a}a{color:#0a5fc4}img{max-width:100%}</style>
+</head>
+<body>
+<p><a href="/">Navneet Kishan Srinivasan</a> · <a href="/projects/">All projects</a></p>
+<main>
+<h1>PaperLens: Autonomous LLM Agent for Machine Learning Research Reproducibility</h1>
+<p>Sep 2026 · python</p>
+<p><a href="/#/project/paperlens">Open the interactive page</a> · <a href="https://github.com/suleman1412/buildathon-claude">Source code</a></p>
+<h2>Overview</h2>
+<ul><li>An autonomous agent that tests machine learning research claims end to end, from paper PDF to verified metric.</li><li>Team buildathon project, evaluated on DistilBERT (GLUE), fastText and a GNN path-planning paper.</li></ul>
+<h2>Pipeline</h2><ul><li>Parses the paper into a typed record: repository, dataset, metric and claimed value.</li><li>Clones and installs the repository, then infers the evaluation command from its structure.</li><li>Feeds errors back to the model for up to 5 retries, with token budgeting and a per-run spend cap.</li><li>Scores pass or fail within ±5% of the claimed value.</li></ul>
+<h2>Reporting and limits</h2><ul><li>A dashboard shows claimed against reproduced values, pass rate and cost.</li><li>Downsampled or manually verified results are logged with notes, never fabricated.</li><li>Documented failure modes: deprecated CLI flags, restricted datasets and GPU-scale compute.</li></ul>
+</main>
+</body>
+</html>

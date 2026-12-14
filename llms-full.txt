@@ -1,0 +1,350 @@
+# Navneet Kishan Srinivasan
+
+> Computer scientist and MSc Data Science student at FAU Erlangen-Nürnberg, working on machine learning for medical imaging, healthcare AI and secure interoperable health software. Working student at Siemens Healthineers (Diagnostic Imaging Digital & Automation Platforms).
+
+Navneet Kishan Srinivasan, also written Navneet Kishan, is the person this site is about.
+
+Personal portfolio: https://navneetkishan.me
+All project pages: https://navneetkishan.me/projects/
+Full detail for agents: https://navneetkishan.me/llms-full.txt
+Location: Erlangen, Germany
+Contact: navneetkishan54@gmail.com
+CV (PDF): https://github.com/NavneetKishanS/CV/blob/main/CV_Navneet_Sep_2026.pdf
+
+## Profile
+- Focus: medical image processing, healthcare AI, FHIR-based health data systems, software engineering.
+- Education: MSc Data Science, FAU Erlangen-Nürnberg (2025 – present); BSc Computer Science, Eötvös Loránd University (2022 – 2025).
+- Recognition: Special Mention, 2025 TDK Student Scientific Conference (Software Technology Division) for the MedLedger thesis.
+- Community: 15 hackathons; organises events and hackathons.
+- Open to: roles with tangible impact, particularly in digital health, medical image processing, secure data systems and automation; conferences and hackathons in Europe.
+
+## Skills
+- AI and ML: LLM agents, retrieval-augmented generation, knowledge graphs, computer vision, graph neural networks, PyTorch.
+- Medical and health data: medical image processing, MRI reconstruction, HL7 FHIR.
+- Software: Python, Java, JavaScript, FastAPI, React, Node.js, Docker, MongoDB, SQL.
+
+## Common questions
+- Who is Navneet Kishan? A software engineer and MSc Data Science student at FAU Erlangen-Nürnberg who works on healthcare AI and medical imaging, and is a working student at Siemens Healthineers.
+- Where is Navneet Kishan based? Erlangen, Germany.
+- How to get in touch? Email navneetkishan54@gmail.com or use LinkedIn.
+
+## Experience
+- Working Student, Diagnostic Imaging Digital & Automation Platforms, Siemens Healthineers, Erlangen (Feb 2026 – present): data pipelines for ML model development; supporting ML models for business insights and VR simulations.
+- Quantitative Developer Intern, Citibank, Budapest (Jun 2024 – Mar 2025): monitoring and testing frameworks across asset classes; full-stack development with Python, React, Node.js and MongoDB.
+- Python and Java (OOP) Instructor, ELTE Faculty of Informatics, Budapest (Feb 2025 – Jun 2025): taught 140+ students.
+- Technical Lead, Google Developers Group on Campus ELTE, Budapest (Oct 2024 – Jun 2025): technical content and coding challenges for workshops and hackathons.
+
+# Projects in detail
+
+## TrustLens: Evidence-Backed Clinical AI and Research Knowledge Graph
+
+Dates: Nov 2026
+Technologies: python, fastapi, react
+Page: https://navneetkishan.me/projects/trust-lens/
+Source code: https://github.com/NavneetKishanS/trust-lens
+Project site: https://trustlens-site.vercel.app
+Live demo: https://trustlens-eta-self.vercel.app
+
+- An evidence-backed AI system over health records and research papers, for patients, physicians and researchers.
+- SQL and rules decide; the LLM only extracts and phrases, and its output is checked before it is trusted.
+- Built by a three-person team at the Healthcare Hackathon Bayern in Erlangen. A research prototype on synthetic (Synthea) data, not a medical device.
+
+### Clinical summaries
+- SQL-computed facts (lab trends, medications, encounters, care plans), with every generated sentence citing fact IDs.
+- Two-stage verification: a deterministic critic checks numbers, dates and medical terms, then an LLM tests entailment.
+- Human review for flagged output and new patient-reported symptoms, with rule-based red-flag escalation.
+
+### Research engine
+- Knowledge graph built from 332 Europe PMC abstracts with establish, critique and sanity-check stages.
+- Relations require a verbatim quote; accepted edges are labelled consistent, contested or single-source.
+- Guarded text-to-SQL: sqlglot parsing, whitelisted de-identified views, aggregate results and suppression of counts under 5.
+
+### Governance
+- Source lineage with model and prompt hash.
+- SHA-256 hash-chained, tamper-evident audit log.
+
+### Stack
+Python, FastAPI, Pydantic, Exasol (DuckDB fallback), Claude on Amazon Bedrock, sqlglot, Next.js, React, TypeScript, pytest, GitHub Actions and Vercel.
+
+## OpenUp: A Trust-Gated Voice Virtual Patient for Clinical History-Taking Simulation
+
+Dates: Nov 2026
+Technologies: python
+Page: https://navneetkishan.me/projects/openup/
+Source code: https://github.com/thienthu149/OpenUp
+
+- A real-time voice virtual patient for practising clinical history-taking. Facts surface only when asked, and sensitive ones only once trust is earned.
+- Built with a team at hackaTUM 2026 for the Avelios Virtual Interview Patient challenge.
+- A practice prototype with fictional cases that have not been clinically reviewed.
+
+### Voice pipeline
+- Asyncio engine: Silero VAD, faster-whisper, disclosure gate, LLM and sentence-level streaming TTS, over WebSocket to the browser.
+- Speculative turn-taking drafts the reply after 250 ms of silence and commits at 900 ms; barge-in cancels generation.
+- About 1 s median to first sound in spoken sessions with local models on an M5 Pro.
+
+### Disclosure and grounding
+- A deterministic state machine with intent matching and a 0–100 trust score decides what is shared. The LLM only phrases.
+- Unanswerable medical questions bypass the model; unsupported symptoms, drugs or numbers are blocked before speech.
+
+### Models and behaviour sensing
+- gpt-4o-mini and ElevenLabs, falling back to Ollama (gemma3:4b) and Piper, under call, token and character budgets.
+- Opt-in sensing of voice loudness, pitch, pace and facial expression, which feeds the debrief.
+
+### Frontend
+Vanilla JavaScript with three.js avatars, an OSCE-style mark sheet, structured JSON history export and an in-browser case builder.
+
+## CathLab Companion: A Simulation-Trained Vision-Language-Action System for Robotic Instrument Handover
+
+Dates: Oct 2026
+Technologies: python, pytorch, fastapi
+Page: https://navneetkishan.me/projects/cathlab-companion/
+Source code: https://github.com/Rakeshdharan/vla-cathlab-companion
+Project site: https://cathlab-companion-site.vercel.app
+
+- A learning robot assistant for the cardiac cath lab: it follows the procedure and has the next instrument ready before anyone asks.
+- Team project for the Siemens Healthineers challenge C2 (Teach the Robot) at the AI and Robotics Hackathon 2026, Erlangen.
+- I worked on the awareness engine: a procedure model, vision-language step tracking and a propose-and-confirm assistant.
+- Research prototype, simulation only. Not a medical device.
+
+### How it works
+- Camera frames go to a vision-language model, which tracks the procedure step.
+- A state machine picks the next instrument, so the robot never offers an object it was not trained on.
+- The robot asks first and hands over only after a confirmation.
+
+### Learning loop
+- Expert demonstrations become versioned robot skills through simulation.
+- Failures drive 48 targeted episodes for retraining, and a new model is released only if it passes a statistical gate.
+- A 24-cell cross-physics benchmark measures how policies transfer between simulators.
+
+### Measured results
+- The scripted expert succeeds in all tested engines; the best in-domain SmolVLA reaches 43%, and 38% on robosuite.
+- Policies trained in one engine transfer poorly to others.
+- On synthetic clips the step engine ends on the right step for 8 of 13.
+
+## PM Kompass: Evidence-Driven Product Requirement Derivation with Human-in-the-Loop Review
+
+Dates: Oct 2026
+Technologies: react, tailwindcss
+Page: https://navneetkishan.me/projects/pm-kompass/
+Source code: https://github.com/NavneetKishanS/ehl-alpha
+Live demo: https://ehl-alpha.vercel.app
+
+- Derives, prioritises and reviews product requirements from customer evidence, with humans in the loop.
+- Team project for BMW Group's AI for Product Decision Making challenge.
+
+### Evidence
+- Built on 13,771 customer verbatims, sales volumes and customer-study benchmarks.
+- An Evidence Explorer traces every requirement back to its source.
+- Workflows across three vehicle lines and six vehicle components.
+
+### Decision workflow
+- Deterministic requirement scoring, with an LLM layer for summaries and judgement calls.
+- Product-manager challenge, AI revision and stakeholder review, with a decision trail.
+
+### Stack
+Next.js 14, TypeScript and Tailwind CSS, with OpenAI calls that fall back to templated text without a key.
+
+## PathNet: A Multi-Tier Provenance Knowledge Graph for Rare-Disease Mechanism Discovery
+
+Dates: Oct 2026
+Technologies: python, react
+Page: https://navneetkishan.me/projects/pathnet/
+Source code: https://github.com/NavneetKishanS/path-net
+
+- A multi-tier provenance knowledge graph for discovering shared mechanisms across rare diseases.
+- Built in four days by a four-person team for the Hack-Nation Challenge 05 rare-disease atlas competition.
+
+### Evidence pipeline
+- A curated, labelled gold-standard set of research claims feeding a provider-agnostic LLM extraction pipeline.
+- A five-table evidence graph in which each edge traces to its source quote and carries an A–D strength tier.
+- Claim reconciliation, mechanism-first clustering and confidence-scored bridge-edge inference.
+
+### Explorer
+- Next.js and React front end with a Cytoscape.js graph.
+- Click any edge to read its evidence, and switch between role-based views.
+
+### Backend
+Supabase and Postgres with row-level-security role access.
+
+## Mend: Self-Healing Data Pipeline Agent
+
+Dates: Sep 2026
+Technologies: python, react
+Page: https://navneetkishan.me/projects/mend/
+Source code: https://github.com/NavneetKishanS/self-healing-data-pipeline
+
+- An agent that detects schema drift in data pipelines, diagnoses the root cause, critiques its own fix and waits for human approval before changing data.
+- Team project designed to avoid the unbounded loops common in naive LLM agents.
+
+### Architecture
+- Python enforces a fixed 11-step incident workflow; the LLM is a bounded reasoning component, never the scheduler.
+- Zero-token detection: every batch is type-validated on arrival with no model call.
+- Diagnosis and adversarial critique run as separate calls; disagreement halts the run.
+- Approval is bound to the incident ID and a cryptographic hash of the exact fix.
+
+### Reliability
+- At most 8 tool calls and 3 model calls per incident.
+- Three terminal states: fixed, needs_human and gave_up.
+- Fixes apply to an isolated copy, and reruns re-validate row counts and schema.
+
+### Agent memory
+- Episodic incident memory plus a procedural graph.
+- Verified repairs become fast paths on a cheaper model tier; rejected fixes are pruned.
+
+### Stack
+Python, Flask, OpenRouter, AG-UI and CopilotKit, Auth0, Slack approvals, Exa retrieval and pytest.
+
+## PaperLens: Autonomous LLM Agent for Machine Learning Research Reproducibility
+
+Dates: Sep 2026
+Technologies: python
+Page: https://navneetkishan.me/projects/paperlens/
+Source code: https://github.com/suleman1412/buildathon-claude
+
+- An autonomous agent that tests machine learning research claims end to end, from paper PDF to verified metric.
+- Team buildathon project, evaluated on DistilBERT (GLUE), fastText and a GNN path-planning paper.
+
+### Pipeline
+- Parses the paper into a typed record: repository, dataset, metric and claimed value.
+- Clones and installs the repository, then infers the evaluation command from its structure.
+- Feeds errors back to the model for up to 5 retries, with token budgeting and a per-run spend cap.
+- Scores pass or fail within ±5% of the claimed value.
+
+### Reporting and limits
+- A dashboard shows claimed against reproduced values, pass rate and cost.
+- Downsampled or manually verified results are logged with notes, never fabricated.
+- Documented failure modes: deprecated CLI flags, restricted datasets and GPU-scale compute.
+
+## MRI Reconstruction: Magnetic Resonance Image Reconstruction and k-Space Analysis
+
+Dates: Jul 2026 – Aug 2026
+Technologies: java
+Page: https://navneetkishan.me/projects/mri-reconstruction/
+
+- A complex-valued MRI reconstruction pipeline examining how sampled k-space maps to image-space anatomy.
+- Processes a 256 × 256 knee dataset from k-space inspection through inverse Fourier reconstruction.
+- A signal-processing study on a single supplied dataset, not a clinical reconstruction system.
+
+### Reconstruction pipeline
+- Measured data held as paired real and imaginary arrays, with magnitude, log-magnitude and phase views.
+- 1D and 2D FFT shifts align centred k-space with the transform's indexing convention.
+- A 2D inverse FFT reconstructs the complex image, and a forward transform checks the round trip.
+
+### Frequency and resolution experiments
+- A separable sinc filter, examined in both image space and k-space.
+- Outer-line removal compared with central cropping to study the loss of high spatial frequencies.
+- 64 × 64 central-frequency reconstructions preserved more coherent anatomy than max pooling in this experiment.
+
+### Implementation
+Java, Gradle, ImageJ and HDF5.
+
+## MedLedger: A Secure, Modular EHR System Integrating FHIR Standards and Blockchain Auditability
+
+Dates: Mar 2025 – May 2025
+Technologies: python, fastapi, react, docker, mongodb, ethereum
+Page: https://navneetkishan.me/projects/medledger/
+Source code: https://github.com/NavneetKishanS/medledger
+
+- A secure, modular Electronic Health Record system integrating HL7 FHIR, blockchain audit logging and ML anomaly detection, deployed as containerised microservices.
+- Bachelor's thesis at ELTE, presented at the 2025 TDK Student Scientific Conference (Special Mention, Software Technology Division).
+
+### Architecture
+- HL7 FHIR exchange through HAPI FHIR for interoperable health data.
+- Ethereum smart contracts (Hardhat) that log patient data actions for tamper-evident auditing.
+- Dual persistence: the FHIR server holds clinical records, MongoDB holds analytics and auditing.
+- Docker Compose orchestration for reproducible local and cloud deployment.
+
+### Security and analytics
+- Isolation Forest anomaly detection on patient vital-sign streams.
+- JWT-authenticated, role-based dashboards for patients, doctors and administrators.
+- Aligned with GDPR and HIPAA practices through encrypted communication and scoped access.
+
+### Interface
+- React and Bootstrap dashboards, timeline views and downloadable health reports.
+
+## Safari: Object-Oriented Agent Simulation with Real-Time Pathfinding
+
+Dates: Feb 2025 – May 2025
+Technologies: python, gitlab, json, ai
+Page: https://navneetkishan.me/projects/safari-simulation/
+Source code: https://github.com/NavneetKishanS/safari-game
+
+- Developed a 2D top-down management simulation game where players operate a virtual safari park managing animals, tourists, and resources.
+- Engineered a modular, object-oriented architecture in Python for scalability and maintainability.
+- Implemented dynamic AI systems and real-time pathfinding for autonomous entity behavior and interactions.
+- Added a persistent save/load system using JSON serialization and optimized performance for cross-platform deployment with Pygame.
+
+
+## Labyrinth: Procedural Maze Game with a Relational Persistence Layer
+
+Dates: Dec 2024 – Dec 2024
+Technologies: java, mysql, jdbc
+Page: https://navneetkishan.me/projects/labyrinth/
+Source code: https://github.com/NavneetKishanS/labyrinth-java-swing-game
+
+- Engineered a Java-based Labyrinth game using Swing GUI with object-oriented design patterns for modularity and scalability.
+- Implemented dynamic maze generation, player visibility constraints, and real-time dragon movement logic.
+- Integrated a MySQL database using JDBC to persist player progress, compute high scores, and optimize query performance for real-time data retrieval.
+
+
+## Radiology Differential Diagnosis Assistant: Evidence-Based Reasoning with Retrieval-Augmented Generation
+
+Dates: 2025
+Technologies: python, langchain, mistral, streamlit
+Page: https://navneetkishan.me/projects/radiology-rag/
+Source code: https://github.com/NavneetKishanS/radiology-dx-agent
+
+- Developed an AI-powered diagnostic assistant using Retrieval-Augmented Generation (RAG) for automated differential diagnosis generation.
+- Integrated a FAISS vector database to enhance semantic retrieval across 10+ medical knowledge sources.
+- Built an explainable Streamlit interface enabling clinicians to validate AI reasoning chains and outputs.
+
+
+## Rabin Cryptosystem: Factorisation-Based Public-Key Encryption and Digital Signatures
+
+Dates: May 2024 – Jun 2024
+Technologies: python, sagemath, cryptography
+Page: https://navneetkishan.me/projects/rabin-cryptosystem/
+Source code: https://github.com/NavneetKishanS/rabin-cryptosystem
+
+- Developed an advanced cryptographic system implementing the Rabin Cryptosystem and Digital Signature Algorithm using Python and SageMath.
+- Utilized asymmetric encryption based on the computational hardness of integer factorization, generating Blum primes and secure key pairs.
+- Implemented encryption, decryption, and verification with the Chinese Remainder Theorem for efficient computation and accuracy.
+- Applied randomized hashing and quadratic residue checks to ensure integrity and authenticity in digital signatures.
+
+
+## GNN Path Planning: Comparative Analysis of Data-Driven and Classical Search Algorithms
+
+Dates: Oct 2025 – Jan 2026
+Technologies: python, pytorch, pyg
+Page: https://navneetkishan.me/projects/gnn-path-planning/
+
+- Built an end-to-end path planning pipeline using GraphSAGE-based GNNs to learn node-level path saliency from randomized grid environments and A* reference solutions.
+- Compared classical A* search with learning-guided approaches, including greedy neural decoding and a hybrid “Neural A*” method that integrates GNN predictions into heuristic search.
+- Evaluated planner reliability, search efficiency, and zero-shot generalization across larger grid sizes, highlighting trade-offs between learned heuristics and classical optimal search methods
+
+### Method
+- Randomised obstacle maps with A* reference solutions, converted to graphs.
+- A GraphSAGE network predicts node-level path saliency.
+- Two inference modes: greedy decoding, and a hybrid Neural A* that adds the learned signal to the A* score.
+
+### Findings
+- Greedy decoding can be brittle.
+- The hybrid keeps the reliability of A* while expanding fewer nodes.
+- Per-node accuracy is a poor proxy for reconstructing a feasible path.
+
+### Generalisation and limits
+Guidance learned on small grids is transferred zero-shot to much larger ones; results depend on the training distribution and lose theoretical optimality guarantees.
+
+## EnCryptic: Vision-Entropy–Driven Cryptographic Key Generation System
+
+Dates: Nov 2025
+Technologies: python, fastapi, react
+Page: https://navneetkishan.me/projects/encryptic/
+Source code: https://github.com/NavneetKishanS/EnCryptic
+
+- Hackathon prototype exploring computer-vision-derived environmental input for adaptive encryption workflows.
+- An object detector runs on road-camera frames, and the detections are hashed with SHA-256 to form a master key.
+- Presented with an automotive security use case, business model and technical pitch.
+
+### Stack
+A FastAPI service running an ONNX detection model, with a Next.js front end.
