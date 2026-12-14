@@ -12,6 +12,7 @@ import avatarPic from "../assets/avatar.webp";
 import useAvatarTravel from "./useAvatarTravel";
 import { useIntroDone } from "./introState";
 import GlassButton from "./GlassButton";
+import AgentLink from "./AgentLink";
 import RoleReel from "./RoleReel";
 import PhotoPeek from "./PhotoPeek";
 import "./Hero.css";
@@ -227,6 +228,10 @@ export default function Hero() {
             </GlassButton>
           </motion.div>
           </div>
+
+          <motion.p className="hero-agent" {...rise(8)}>
+            <AgentLink />
+          </motion.p>
         </motion.div>
 
         {/* the portrait opens like an iris while settling in from a slight zoom */}

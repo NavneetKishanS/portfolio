@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FaArrowLeft, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import projects from "../data/projects";
 import ThemeToggle from "./ThemeToggle";
+import TechTags from "./TechTags";
 import "./ProjectDetail.css";
 
 /**
@@ -74,21 +75,9 @@ export default function ProjectDetail() {
             <p className="detail-dates">{project.dates}</p>
             <h1>{project.title}</h1>
 
-            {(project.techStack || []).length > 0 && (
-              <div className="detail-tech-logos">
-                {project.techStack.map((tech, i) => (
-                  <img
-                    key={i}
-                    src={`${process.env.PUBLIC_URL}/logos/${tech}.svg`}
-                    alt={tech}
-                    className="detail-tech-logo"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-            )}
+            <TechTags stack={project.techStack} />
 
-            {(project.githubUrl || project.liveUrl) && (
+            {(project.githubUrl || project.siteUrl || project.liveUrl) && (
               <div className="detail-links">
                 {project.githubUrl && (
                   <a
@@ -98,6 +87,16 @@ export default function ProjectDetail() {
                     className="detail-link-btn"
                   >
                     <FaGithub /> View on GitHub
+                  </a>
+                )}
+                {project.siteUrl && (
+                  <a
+                    href={project.siteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="detail-link-btn secondary"
+                  >
+                    <FaExternalLinkAlt /> Project Site
                   </a>
                 )}
                 {project.liveUrl && (

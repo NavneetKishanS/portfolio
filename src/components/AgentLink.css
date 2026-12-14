@@ -1,0 +1,15 @@
+.agent-link {
+  display: inline-block;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.agent-link:hover,
+.agent-link:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+}

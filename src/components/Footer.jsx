@@ -1,4 +1,5 @@
 import React from "react";
+import AgentLink from "./AgentLink";
 import "./Footer.css";
 
 export default function Footer() {
@@ -14,6 +15,7 @@ export default function Footer() {
         </a>
         <a href="mailto:navneetkishan54@gmail.com">Email</a>
       </nav>
+      <AgentLink className="site-footer-agent" />
     </footer>
   );
 }

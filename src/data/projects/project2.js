@@ -1,9 +1,9 @@
 const project2 = {
   id: "project2",
   slug: "safari-simulation",
-  title:
-    "Safari: Modular, Object-Oriented Simulation Game with Dynamic AI Systems and Real-Time Pathfinding Architecture",
+  title: "Safari: Object-Oriented Agent Simulation with Real-Time Pathfinding",
   dates: "Feb 2025 – May 2025",
+  summary: "Object-oriented park simulation with autonomous agents, real-time pathfinding and JSON persistence.",
   description: [
     "Developed a 2D top-down management simulation game where players operate a virtual safari park managing animals, tourists, and resources.",
     "Engineered a modular, object-oriented architecture in Python for scalability and maintainability.",

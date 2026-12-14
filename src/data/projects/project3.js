@@ -1,8 +1,9 @@
 const project3 = {
   id: "project3",
   slug: "labyrinth",
-  title: "Labyrinth – Java Swing Based Game",
+  title: "Labyrinth: Procedural Maze Game with a Relational Persistence Layer",
   dates: "Dec 2024 – Dec 2024",
+  summary: "Java Swing maze game with procedural generation, limited visibility and JDBC-backed high scores.",
   description: [
     "Engineered a Java-based Labyrinth game using Swing GUI with object-oriented design patterns for modularity and scalability.",
     "Implemented dynamic maze generation, player visibility constraints, and real-time dragon movement logic.",

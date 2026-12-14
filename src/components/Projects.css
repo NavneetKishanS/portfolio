@@ -49,18 +49,12 @@
 }
 
 /* === Project Card: a glass pane === */
-.project-dates {
-  margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--color-text-muted);
-}
-
 .project-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--glass-ring);
@@ -69,6 +63,7 @@
   -webkit-backdrop-filter: blur(6px) saturate(180%);
   box-shadow: var(--glass-shadow);
   padding: 8px;
+  text-align: left;
   transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -78,7 +73,9 @@
 }
 
 .project-card-link {
-  display: block;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   color: inherit;
   text-decoration: none;
   border-radius: var(--radius-md);
@@ -102,7 +99,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.6);
   color: #fff;
   font-size: 1.15rem;
   text-decoration: none;
@@ -114,34 +111,81 @@
   transform: scale(1.1);
 }
 
-.project-thumbnail-wrap {
+/* every picture sits in the same frame, so the cards line up */
+.project-media {
+  position: relative;
   overflow: hidden;
+  aspect-ratio: 16 / 10;
   border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.project-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.project-media-fill {
+  object-fit: cover;
+  filter: blur(18px) saturate(140%);
+  opacity: 0.45;
+  transform: scale(1.2);
 }
 
 .project-thumbnail {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: var(--ratio);
-  max-height: 460px;
-  object-fit: contain; /* never crop: the pictures carry the project names */
+  object-fit: contain;
   transition: transform 0.4s ease;
 }
 
 .project-card-content {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.9rem 0.6rem 0.5rem;
-  text-align: left;
+  padding: 0.9rem 0.6rem 0.4rem;
+}
+
+.project-dates {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.project-title,
+.project-tagline,
+.project-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-title {
   margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+}
+
+.project-tagline {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
   font-weight: 600;
-  font-size: 1.05rem;
-  line-height: 1.35;
+  line-height: 1.4;
+  color: var(--color-accent);
+  -webkit-line-clamp: 3;
+}
+
+.project-summary {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  -webkit-line-clamp: 3;
 }
 
 .project-meta {
@@ -149,17 +193,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-}
-
-.tech-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.tech-logo {
-  width: 24px;
-  height: 24px;
+  margin-top: auto;
+  padding-top: 14px;
 }
 
 .project-arrow {
@@ -178,6 +213,43 @@
   .project-card:hover .project-arrow {
     transform: translateX(4px);
   }
+}
+
+/* === "See all" link and the full list === */
+.projects-all {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.all-projects {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px 80px;
+}
+
+.all-projects h1 {
+  margin: 0 0 4px;
+  font-size: 2.25rem;
+}
+
+.all-projects-count {
+  margin: 0 0 32px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.all-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* === Pinned gallery, panned by scrolling === */
@@ -218,6 +290,10 @@
   line-height: 1;
 }
 
+.is-pinned .projects-all {
+  margin-bottom: 14px;
+}
+
 .is-pinned .projects-hint {
   display: inline-flex;
   align-items: center;
@@ -231,7 +307,7 @@
 .is-pinned .projects-list {
   display: flex;
   align-items: stretch;
-  gap: 5vw;
+  gap: 3vw;
   padding: 0;
 }
 
@@ -246,38 +322,23 @@
   top: 0;
 }
 
-/* The picture's height comes from the screen and the card's width from the
-   picture's shape; the second limit leaves room for the text on short screens */
+/* Cards share one width, narrowed on short screens so the text still fits */
 .is-pinned .project-slot {
-  width: clamp(280px, calc(var(--picture) * var(--ratio)), 560px);
+  width: clamp(300px, calc((100vh - 500px) * 1.6), 440px);
 }
 
-.is-pinned .project-thumbnail {
-  height: var(--picture);
-  max-height: none;
-  aspect-ratio: auto;
-}
-
-.is-pinned .project-slot--lg {
-  --picture: min(44vh, 100vh - 360px);
-}
-
-.is-pinned .project-slot--md {
-  --picture: min(39vh, 100vh - 360px);
-}
-
-.is-pinned .project-slot--sm {
-  --picture: min(34vh, 100vh - 360px);
+.is-pinned .project-card {
+  height: auto;
 }
 
 .is-pinned .project-slot--high {
   justify-content: flex-start;
-  padding-top: calc(2vh + 22px); /* room for the upward drift under the navbar */
+  padding-top: 12px; /* room for the upward drift under the navbar */
 }
 
 .is-pinned .project-slot--low {
   justify-content: flex-end;
-  padding-bottom: calc(2vh + 8px);
+  padding-bottom: 12px;
 }
 
 .projects-progress {

@@ -27,3 +27,8 @@ node_modules/
 /test-results
 /playwright-report
 /.lighthouseci
+
+# written by scripts/generate-seo.js
+/public/projects/
+/public/sitemap.xml
+/public/llms-full.txt
