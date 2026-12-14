@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import avatarPic from "../assets/avatar.webp";
 import "./Header.css";
 
 const NAV_LINKS = [
@@ -26,6 +27,19 @@ export default function Header() {
   const [active, setActive] = useState("about");
   const [hidden, setHidden] = useState(false);
   const navRef = useRef(null);
+  const [docked, setDocked] = useState(false);
+
+  // As soon as the hero starts giving way, a small cartoon joins the name
+  useEffect(() => {
+    const onScroll = () => {
+      const hero = document.getElementById("hero");
+      const heroEnd = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 0;
+      setDocked(Boolean(hero) && window.scrollY > heroEnd * 0.3);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Mobile: tuck the header away while scrolling down, bring it back on
   // scroll-up. CSS only applies the hidden state at small widths.
@@ -35,7 +49,10 @@ export default function Header() {
       const y = window.scrollY;
       const delta = y - lastY;
       if (Math.abs(delta) < 8) return;
-      setHidden(delta > 0 && y > 160);
+      // but stay through the hero-to-About transition, where the cartoon appears
+      const intro = document.querySelector(".about-intro");
+      const introEnd = intro ? intro.getBoundingClientRect().bottom + y : 160;
+      setHidden(delta > 0 && y > introEnd);
       lastY = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -86,6 +103,14 @@ export default function Header() {
         </filter>
       </svg>
       <div className="navbar-left">
+        <button
+          type="button"
+          className={`navbar-avatar avatar-backdrop${docked ? " docked" : ""}`}
+          onClick={(e) => scrollToSection(e, "hero")}
+          aria-label="Back to top"
+        >
+          <img src={avatarPic} alt="" />
+        </button>
         <span className="navbar-logo">Navneet Kishan</span>
       </div>
       <nav className="navbar-center" ref={navRef} aria-label="Sections">

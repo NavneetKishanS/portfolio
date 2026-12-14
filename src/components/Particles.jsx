@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from "react";
+import "./Particles.css";
 
 const LINK_DISTANCE = 130;
 const SPEED = 0.18; // px per frame at 60fps: a slow drift
 
-/** Faint drifting network behind the hero. Decorative: no pointer interaction. */
-export default function HeroParticles() {
+/** Faint drifting network behind the whole page. Decorative: no pointer interaction. */
+export default function Particles() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -118,5 +119,5 @@ export default function HeroParticles() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="hero-particles" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="page-particles" aria-hidden="true" />;
 }

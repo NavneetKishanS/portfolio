@@ -27,6 +27,14 @@
   --shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.06);
   --shadow-md: 0 8px 28px rgba(17, 24, 39, 0.09);
   --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 24px -14px rgba(0, 123, 255, 0.35);
+
+  /* Glass panes: navbar, About card, experience cards */
+  --glass-fill: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-ring: rgba(20, 22, 26, 0.08);
+  --glass-drop: rgba(17, 24, 39, 0.12);
+  --glass-shadow: inset 3px 3px 3px 0 var(--glass-edge), inset -3px -3px 3px 0 var(--glass-edge),
+    0 4px 16px var(--glass-drop), 0 0 24px rgba(255, 255, 255, 0.1);
   --radius-lg: 16px;
   --radius-md: 12px;
   --transition-fast: 0.2s ease;
@@ -49,6 +57,14 @@
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 0 1px var(--color-accent), 0 10px 24px -14px rgba(0, 191, 255, 0.45);
+
+  --glass-fill: rgba(10, 12, 18, 0.2);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-ring: rgba(255, 255, 255, 0.12);
+  --glass-drop: rgba(0, 0, 0, 0.5);
+  /* redeclared so it picks up the dark values when data-theme is set below :root */
+  --glass-shadow: inset 3px 3px 3px 0 var(--glass-edge), inset -3px -3px 3px 0 var(--glass-edge),
+    0 4px 16px var(--glass-drop), 0 0 24px rgba(255, 255, 255, 0.1);
 
   color-scheme: dark;
 }

@@ -4,6 +4,7 @@ import { ThemeProvider } from "./ThemeContext";
 import "./themes.css";
 import IntroSplash from "./components/IntroSplash";
 import Ambient from "./components/Ambient";
+import Particles from "./components/Particles";
 import ShareCard from "./components/ShareCard";
 import Header from "./components/Header";
 import About from "./components/About";
@@ -21,6 +22,7 @@ function Home() {
     <>
       <IntroSplash />
       <Ambient />
+      <Particles />
       <Header />
       <SideNav />
       <ShareCard />

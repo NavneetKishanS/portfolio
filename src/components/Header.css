@@ -11,29 +11,14 @@
   max-width: 1240px;
   /* Glass recipe adapted from ui-layouts' Glassmorphism: a clear blurred
      pane, inset highlights on two edges and a soft outer glow. */
-  --glass-fill: rgba(255, 255, 255, 0.08);
-  --glass-edge: rgba(255, 255, 255, 0.9);
-  --glass-ring: rgba(20, 22, 26, 0.08);
-  --glass-drop: rgba(17, 24, 39, 0.12);
   background: var(--glass-fill);
   border: 1px solid var(--glass-ring);
   border-radius: 999px;
-  box-shadow:
-    inset 3px 3px 3px 0 var(--glass-edge),
-    inset -3px -3px 3px 0 var(--glass-edge),
-    0 4px 16px var(--glass-drop),
-    0 0 24px rgba(255, 255, 255, 0.1);
+  box-shadow: var(--glass-shadow);
   transition: background var(--transition-base), box-shadow var(--transition-base), color var(--transition-base);
   font-family: var(--font-primary);
   font-weight: 500;
   letter-spacing: 0.2px;
-}
-
-[data-theme="dark"] .custom-navbar {
-  --glass-fill: rgba(10, 12, 18, 0.2);
-  --glass-edge: rgba(255, 255, 255, 0.16);
-  --glass-ring: rgba(255, 255, 255, 0.12);
-  --glass-drop: rgba(0, 0, 0, 0.5);
 }
 
 /* The blur sits on its own layer so the filter can bend the backdrop
@@ -62,6 +47,55 @@
 }
 
 /* === Left Section (Logo) === */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* The docked cartoon: takes no room until it pops in */
+.navbar-avatar {
+  flex: 0 0 auto;
+  width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.4);
+  transition: width 0.3s ease, margin 0.3s ease, opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.navbar-avatar.docked {
+  width: 36px;
+  margin-right: 10px;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.navbar-avatar img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  transform: scale(1.45);
+  transform-origin: 50% 44%;
+}
+
+.navbar-avatar:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-avatar {
+    transition: none;
+  }
+}
+
 .navbar-left .navbar-logo {
   /* Handwritten, like a signature */
   font-family: "Caveat", cursive;
