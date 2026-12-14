@@ -1,9 +1,13 @@
 {
   "paragraphs": [
-    "I'm a Computer Scientist building at the intersection of healthcare technology, software engineering, machine learning and data science.",
-    "Currently a Working Student at Siemens Healthineers in the Diagnostic Imaging Digital & Automation Platforms team, while pursuing my MSc in Data Science at FAU Erlangen-Nürnberg. My research focuses on medical imaging, image processing, healthcare AI, and secure interoperable health infrastructure. My bachelor's thesis, MedLedger, is a FHIR-compliant, blockchain-backed EHR platform that received a Special Mention at the TDK Scientific Conference at Siemens, Budapest.",
-    "Previously, I worked as a Quantitative Developer at Citibank's Market Quant Analysis department, contributing to software engineering in the Cross Asset Development team at the intersection of technology and quantitative finance, developing tools for identifying hotspots across diverse asset classes. I've also taught Object-Oriented Programming (OOP) and Python to 140+ students at ELTE Faculty of Informatics, an experience that sharpened my ability to communicate complex ideas clearly.",
-    "Core stack: Python, C#, Java, FastAPI, React, Docker, REST APIs, with hands-on experience in FHIR standards and blockchain smart contracts.",
-    "I'm drawn to roles with tangible impact, particularly in digital health, medical image processing, secure data systems, and automation. Always open to a conversation and open to joining conferences and hackathons in Europe."
+    "I'm a Computer Scientist building at the intersection of **healthcare technology**, **software engineering**, **machine learning** and **data science**.",
+    "Currently a ==Working Student== at [Siemens Healthineers](https://www.siemens-healthineers.com) in the Diagnostic Imaging Digital & Automation Platforms team, while pursuing my ==MSc in Data Science== at [FAU Erlangen-Nürnberg](https://www.fau.eu).",
+    "My research focuses on **medical imaging**, **image processing**, **healthcare AI**, and **secure interoperable health infrastructure**.",
+    "My bachelor's thesis, [MedLedger](/project/medledger), is a **FHIR-compliant, blockchain-backed EHR platform** that received a ==Special Mention== at the TDK Scientific Conference at Siemens, Budapest.",
+    "Previously, I worked as a ==Quantitative Developer== at [Citibank](https://www.citigroup.com)'s Market Quant Analysis department, contributing to software engineering in the Cross Asset Development team at the intersection of technology and **quantitative finance**, developing tools for identifying hotspots across diverse asset classes.",
+    "I've also taught Object-Oriented Programming (OOP) and Python to ==140+ students== at [ELTE Faculty of Informatics](https://www.inf.elte.hu/en), an experience that sharpened my ability to communicate complex ideas clearly.",
+    "I enjoy solving problems and prototyping, and I've been to ==15 hackathons==. I'm also involved in the community, **organising events and hackathons**.",
+    "I'm drawn to roles with tangible impact, particularly in **digital health**, medical image processing, secure data systems, and automation.",
+    "Always [open to a conversation](#contact) and open to joining conferences and hackathons in Europe."
   ]
 }

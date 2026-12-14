@@ -1,14 +1,41 @@
-import React, { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import profilePic from "../assets/profile.png";
+import avatarPic from "../assets/avatar.webp";
+import useAvatarTravel from "./useAvatarTravel";
 import { useIntroDone } from "./introState";
 import GlassButton from "./GlassButton";
-import HeroParticles from "./HeroParticles";
+import RoleReel from "./RoleReel";
+import PhotoPeek from "./PhotoPeek";
 import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
-const LONGEST_ROLE = ROLES.reduce((a, b) => (b.length > a.length ? b : a), "");
 const EASE = [0.16, 1, 0.3, 1];
+const AVATAR_ZOOM = 1.45; // crop to head and shoulders once the circle is small
+
+// 0 → 1 with a soft start and stop, between two points of the journey
+function ease(value, from = 0, to = 1) {
+  const t = Math.min(Math.max((value - from) / (to - from), 0), 1);
+  return t * t * (3 - 2 * t);
+}
+
+// Position on the page, ignoring transforms
+function pageCentre(el) {
+  let x = el.offsetWidth / 2;
+  let y = el.offsetHeight / 2;
+  for (let node = el; node; node = node.offsetParent) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+  }
+  return { x, y };
+}
 const CV_URL = "https://github.com/NavneetKishanS/CV/blob/main/CV_Navneet_Sep_2026.pdf";
 const SOCIALS = [
   { href: "https://github.com/NavneetKishanS", icon: "github", label: "GitHub" },
@@ -20,30 +47,6 @@ const SOCIALS = [
     label: "ResearchGate",
   },
 ];
-
-function useTyped(reduce, active) {
-  const [text, setText] = useState(reduce ? ROLES[0] : "");
-  const [index, setIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (reduce || !active) return undefined; // static role, or wait for the reveal
-    const current = ROLES[index];
-    const delay = deleting ? 45 : text.length === current.length ? 1500 : 95;
-    const t = setTimeout(() => {
-      if (!deleting && text.length < current.length) setText(current.slice(0, text.length + 1));
-      else if (deleting && text.length > 0) setText(current.slice(0, text.length - 1));
-      else if (!deleting) setDeleting(true);
-      else {
-        setDeleting(false);
-        setIndex((i) => (i + 1) % ROLES.length);
-      }
-    }, delay);
-    return () => clearTimeout(t);
-  }, [text, deleting, index, reduce, active]);
-
-  return text;
-}
 
 function SocialLinks({ className, motionProps }) {
   return (
@@ -66,7 +69,83 @@ function SocialLinks({ className, motionProps }) {
 export default function Hero() {
   const reduce = useReducedMotion();
   const ready = useIntroDone(); // false until the splash curtain starts lifting
-  const typed = useTyped(reduce, ready);
+
+  // As the page scrolls on to About, the hero fades and shrinks back
+  const sectionRef = useRef(null);
+  const { scrollY } = useScroll();
+  // 0 → 1 over the scroll. A hero that ends below the screen (phones) starts
+  // later, so the buttons stay solid until they are well up the screen.
+  const exit = useTransform(scrollY, (y) => {
+    const el = sectionRef.current;
+    if (!el) return 0;
+    const bottom = el.offsetTop + el.offsetHeight;
+    const tall = bottom > window.innerHeight;
+    const start = tall ? bottom - window.innerHeight * 0.6 : 0;
+    // sooner on wide screens, to clear the way for the travelling photo
+    const end = tall ? bottom - 80 : bottom * 0.5;
+    return Math.min(Math.max((y - start) / (end - start), 0), 1);
+  });
+  const exitOpacity = useTransform(exit, (t) => 1 - t);
+  const exitScale = useTransform(exit, (t) => 1 - 0.1 * t);
+  const exitStyle = reduce ? undefined : { opacity: exitOpacity, scale: exitScale };
+
+  // As the page scrolls, the photo shrinks into the slot beside the About
+  // statement and cross-fades into the illustrated version
+  const { travel, wide } = useAvatarTravel();
+  const photoRef = useRef(null);
+  const travelX = useMotionValue(0);
+  const travelY = useMotionValue(0);
+  const travelScale = useMotionValue(1);
+  const progress = useMotionValue(0);
+  const zoom = useTransform(progress, [0, 1], [1, AVATAR_ZOOM]);
+  const avatarOpacity = useMotionValue(0);
+  const travelOpacity = useMotionValue(1);
+
+  // measured every frame, so late fonts and resizes cannot leave it off target
+  useAnimationFrame(() => {
+    const photo = photoRef.current;
+    const slot = document.querySelector("[data-avatar-slot]");
+    let t = 0;
+    let cartoon = 0;
+    let dx = 0;
+    let dy = 0;
+    let size = 1;
+    let opacity = 1;
+    let landed = 1;
+    if (travel && photo && slot) {
+      const from = pageCentre(photo);
+      const to = pageCentre(slot);
+      const end = Math.max(200, to.y - window.innerHeight * (wide ? 0.62 : 0.4));
+      const linear = Math.min(Math.max(scrollY.get() / end, 0), 1);
+      const fit = slot.offsetWidth / photo.offsetWidth;
+      t = ease(linear);
+      if (wide) {
+        // drop first, then swing left underneath the hero text rather than over
+        // it. The About statement appears once the photo is nearly out of its way.
+        dx = (to.x - from.x) * ease(linear, 0.35, 0.9);
+        dy = (to.y - from.y) * ease(linear, 0, 0.85);
+        size = 1 + (fit - 1) * ease(linear, 0, 0.7);
+        cartoon = ease(t, 0.3, 0.75);
+        landed = ease(linear, 0.78, 1);
+      } else {
+        // one column: there is no way round the text, so the photo slips behind
+        // it, shrinking early and staying faint until it is nearly there. The
+        // cartoon fades in along the way.
+        dx = (to.x - from.x) * t;
+        dy = (to.y - from.y) * linear;
+        size = 1 + (fit - 1) * ease(linear, 0, 0.35);
+        opacity = 1 - 0.85 * (ease(linear, 0, 0.2) - ease(linear, 0.75, 1));
+        cartoon = ease(linear, 0.4, 0.8);
+      }
+    }
+    travelX.set(dx);
+    travelY.set(dy);
+    travelScale.set(size);
+    travelOpacity.set(opacity);
+    slot?.parentElement.style.setProperty("--landed", landed);
+    progress.set(t);
+    avatarOpacity.set(cartoon);
+  });
 
   // Entrance choreography, in order: label -> name lines rise -> photo opens ->
   // role -> bio -> locations. Everything is held until `ready`.
@@ -83,10 +162,9 @@ export default function Hero() {
   });
 
   return (
-    <section id="hero" className="hero">
-      <HeroParticles />
+    <section id="hero" className="hero" ref={sectionRef}>
       <div className="hero-inner">
-        <div className="hero-copy">
+        <motion.div className="hero-copy" style={exitStyle}>
           <motion.p className="hero-hey" {...rise(0)}>
             Hey there
           </motion.p>
@@ -106,16 +184,10 @@ export default function Hero() {
             <span className="sr-only"> Navneet Kishan Srinivasan</span>
           </h1>
 
-          <motion.p className="hero-role" {...rise(3)} aria-label={`I'm a ${ROLES.join(", ")}`}>
+          <motion.p className="hero-role" {...rise(3)}>
+            <span className="sr-only">I'm a {ROLES.join(", ")}</span>
             <span className="hero-serif" aria-hidden="true">and I'm a&nbsp;</span>
-            {/* the slot is as wide as the longest role, so "and I'm a" never shifts while typing */}
-            <span className="hero-typed-slot" aria-hidden="true">
-              <span className="hero-typed-live">
-                <span className="hero-typed">{typed}</span>
-                {!reduce && <span className="hero-caret" />}
-              </span>
-              <span className="hero-typed hero-typed-sizer">{LONGEST_ROLE}</span>
-            </span>
+            <RoleReel roles={ROLES} active={ready} />
           </motion.p>
 
           <motion.p className="hero-about" {...rise(4)}>
@@ -155,28 +227,47 @@ export default function Hero() {
             </GlassButton>
           </motion.div>
           </div>
-        </div>
-
-        {/* the portrait opens like an iris while settling in from a slight zoom */}
-        <motion.div
-          className="hero-photo"
-          initial={{ clipPath: reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
-          animate={{ clipPath: ready || reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
-          transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
-        >
-          <motion.img
-            src={profilePic}
-            alt="Portrait of Navneet Kishan Srinivasan"
-            width="400"
-            height="400"
-            initial={{ scale: reduce ? 1 : 1.25 }}
-            animate={{ scale: ready || reduce ? 1 : 1.25 }}
-            transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
-          />
         </motion.div>
 
+        {/* the portrait opens like an iris while settling in from a slight zoom */}
+        <div className="hero-photo" ref={photoRef}>
+          <motion.div className="hero-photo-traveller" style={{
+              x: travelX,
+              y: travelY,
+              scale: travelScale,
+              opacity: travelOpacity,
+            }}>
+            <motion.div
+              className="hero-photo-frame"
+              initial={{ clipPath: reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
+              animate={{ clipPath: ready || reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
+              transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
+            >
+              <motion.div className="hero-photo-zoom" style={{ scale: zoom }}>
+                <motion.img
+                  src={profilePic}
+                  alt="Portrait of Navneet Kishan Srinivasan"
+                  width="400"
+                  height="400"
+                  initial={{ scale: reduce ? 1 : 1.25 }}
+                  animate={{ scale: ready || reduce ? 1 : 1.25 }}
+                  transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
+                />
+                <PhotoPeek src={avatarPic} photo={profilePic} />
+                {travel && (
+                  <motion.div className="hero-photo-avatar avatar-backdrop" style={{ opacity: avatarOpacity }}>
+                    <img src={avatarPic} alt="" />
+                  </motion.div>
+                )}
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </div>
+
         {/* desktop: vertical column to the right of the photo */}
-        <SocialLinks className="hero-socials hero-socials-side" motionProps={rise(7)} />
+        <motion.div className="hero-side" style={exitStyle}>
+          <SocialLinks className="hero-socials hero-socials-side" motionProps={rise(7)} />
+        </motion.div>
       </div>
     </section>
   );
