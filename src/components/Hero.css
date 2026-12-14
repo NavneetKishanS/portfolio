@@ -92,10 +92,15 @@
   display: block;
 }
 
-.hero-photo-avatar {
+.hero-photo-disc {
   position: absolute;
   inset: 0;
+  border-radius: 50%;
   pointer-events: none; /* lets the hover peek underneath get the pointer */
+}
+
+.hero-photo-traveller {
+  position: relative;
 }
 
 /* the cartoon hidden behind the photo, shown through a mask at the pointer */
