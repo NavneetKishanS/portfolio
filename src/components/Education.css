@@ -1,13 +1,11 @@
 /* === Education Section === */
 .education-section {
-  background: var(--color-surface);
   padding: 60px 20px;
   font-family: var(--font-primary);
   border-radius: var(--radius-lg);
   max-width: 1240px; /* ✅ Consistent width with all other sections */
   width: calc(100% - 2 * var(--gutter));
   margin: 0 auto 60px auto;
-  box-shadow: var(--shadow-sm);
   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -25,12 +23,14 @@
 .education-card {
   display: flex;
   align-items: flex-start;
-  background: var(--color-surface-alt);
+  background: var(--glass-fill);
+  backdrop-filter: blur(6px) saturate(180%);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
   padding: 20px 24px;
   border-radius: var(--radius-lg);
   margin-bottom: 24px;
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--glass-ring);
+  box-shadow: var(--glass-shadow);
   color: var(--color-text);
   transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
 }
@@ -38,8 +38,7 @@
 /* Hover effect */
 .education-card:hover {
   transform: translateY(-3px);
-  border-color: transparent;
-  box-shadow: var(--shadow-glow);
+  border-color: var(--color-accent);
 }
 
 /* === Logo === */
