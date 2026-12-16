@@ -1,0 +1,193 @@
+/* the extra height is the scroll that plays the fall */
+.orbit-page.is-diving {
+  height: 420vh;
+}
+
+.is-diving .orbit-screen {
+  position: sticky;
+  top: 0;
+}
+
+.is-diving .orbit-head {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 300;
+}
+
+.orbit-screen {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  /* a faint grid, so the cards have a space to float in */
+  background: linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 100% 25vh,
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px) 0 0 / 25vw 100%,
+    var(--color-surface);
+}
+
+.orbit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px var(--gutter);
+}
+
+.orbit-head h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.orbit-head a {
+  color: var(--color-accent);
+}
+
+.orbit-stage {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.orbit-stage:active {
+  cursor: grabbing;
+}
+
+.orbit-figure {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(580px, 82vw, 64vh);
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.orbit-figure img {
+  display: block;
+  width: 100%;
+}
+
+/* the poses share one canvas; this lines it up with the cropped floating art */
+.orbit-figure .orbit-pose {
+  position: absolute;
+  left: -8.32%;
+  top: -32.87%;
+  width: 127.33%;
+  max-width: none;
+  opacity: 0;
+}
+
+.orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(120px, 18vw, 220px);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.orbit-card:hover,
+.orbit-card:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.orbit-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.orbit-card {
+  opacity: 0; /* the entrance fades them in */
+}
+
+.orbit-details {
+  display: none;
+  padding: 0 10px 10px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.orbit-card.is-active {
+  width: clamp(200px, 20vw, 260px);
+}
+
+.orbit-card.is-active .orbit-details {
+  display: block;
+}
+
+.orbit-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.orbit-tags {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.orbit-name {
+  display: block;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orbit-hint {
+  position: absolute;
+  bottom: 12px;
+  left: var(--gutter);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 560px) {
+  .orbit-head {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .orbit-head h1 {
+    font-size: 0.95rem;
+  }
+
+  .orbit-head h1 span {
+    display: none;
+  }
+}
+
+.orbit-skip {
+  position: absolute;
+  z-index: 300;
+  right: var(--gutter);
+  bottom: 12px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}

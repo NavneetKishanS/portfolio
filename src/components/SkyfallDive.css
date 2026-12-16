@@ -1,0 +1,76 @@
+.dive {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* the tunnel sits under the floating figure (z-index 50), the photo over it */
+.dive-depth {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: radial-gradient(circle, #0b3a5c, #04101f 45%, #000 80%);
+}
+
+.dive-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  border: 1.2vmax solid rgba(0, 191, 255, 0.28);
+  border-top-color: rgba(255, 170, 90, 0.75);
+  border-bottom-width: 0.3vmax;
+}
+
+.dive-centre {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+}
+
+.dive-hero {
+  position: relative;
+  width: min(420px, 72vw, 52vh);
+  aspect-ratio: 1;
+}
+
+.dive-photo,
+.dive-photo img,
+.dive-cartoon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dive-photo {
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.dive-cartoon {
+  border-radius: 0 0 50% 50%;
+}
+
+.dive-caption {
+  position: absolute;
+  z-index: 60;
+  left: 0;
+  right: 0;
+  bottom: 8vh;
+  margin: 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.dive-caption strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--color-text);
+}

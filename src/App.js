@@ -17,6 +17,7 @@ import Hero from "./components/Hero";
 import SideNav from "./components/SideNav";
 import AllProjects from "./components/AllProjects";
 import ProjectDetail from "./components/ProjectDetail";
+import OrbitPrototype from "./components/OrbitPrototype";
 
 function Home() {
   return (
@@ -47,6 +48,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<AllProjects />} />
+          <Route path="/orbit" element={<OrbitPrototype />} />
           <Route path="/project/:slug" element={<ProjectDetail />} />
         </Routes>
       </HashRouter>
