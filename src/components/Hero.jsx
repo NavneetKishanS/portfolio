@@ -278,8 +278,9 @@ export default function Hero() {
                   alt="Portrait of Navneet Kishan Srinivasan"
                   width="400"
                   height="400"
-                  // a plain fade, sharp throughout, under the particles as they finish landing
-                  initial={assemble ? { opacity: 0 } : false}
+                  // a plain fade, sharp throughout: under the particles as they finish
+                  // landing, or on its own when coming back from a project page
+                  initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: revealed ? 1 : 0 }}
                   transition={{ duration: 0.6, ease: "easeOut" }}
                 />
