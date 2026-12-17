@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
   motion,
   useAnimationFrame,
@@ -12,11 +12,12 @@ import profilePic from "../assets/profile.png";
 import avatarPic from "../assets/avatar.webp";
 import speakerPic from "../assets/speaker.webp";
 import useAvatarTravel from "./useAvatarTravel";
-import { useIntroDone } from "./introState";
+import { useIntroDone, useIntroLifting } from "./introState";
 import GlassButton from "./GlassButton";
 import AgentLink from "./AgentLink";
 import RoleReel from "./RoleReel";
 import PhotoPeek from "./PhotoPeek";
+import ParticlePortrait from "./ParticlePortrait";
 import "./Hero.css";
 
 const ROLES = ["Software Engineer", "MSc Student", "Researcher", "Developer"];
@@ -51,6 +52,9 @@ const SOCIALS = [
   },
 ];
 
+// Once per page load: coming back from a project page shows the photo straight away
+let portraitRevealed = false;
+
 function SocialLinks({ className, motionProps }) {
   return (
     <motion.ul className={className} aria-label="Social links" {...motionProps}>
@@ -72,6 +76,15 @@ function SocialLinks({ className, motionProps }) {
 export default function Hero() {
   const reduce = useReducedMotion();
   const ready = useIntroDone(); // false until the splash curtain starts lifting
+  const lifting = useIntroLifting(); // the splash title is about to break into particles
+
+  // the splash title streams into the photo as particles, then the real photo appears
+  const [assemble] = useState(() => !reduce && !portraitRevealed);
+  const [revealed, setRevealed] = useState(!assemble);
+  const revealPhoto = useCallback(() => {
+    portraitRevealed = true;
+    setRevealed(true);
+  }, []);
 
   // As the page scrolls on to About, the hero fades and shrinks back
   const sectionRef = useRef(null);
@@ -247,7 +260,7 @@ export default function Hero() {
           </motion.p>
         </motion.div>
 
-        {/* the portrait opens like an iris while settling in from a slight zoom */}
+        {/* the portrait arrives as particles, see ParticlePortrait */}
         <div className="hero-photo" ref={photoRef}>
           <motion.div className="hero-photo-traveller" style={{
               x: travelX,
@@ -257,10 +270,7 @@ export default function Hero() {
             }}>
             <motion.div
               className="hero-photo-frame"
-              style={{ opacity: travel ? frameOpacity : 1 }}
-              initial={{ clipPath: reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
-              animate={{ clipPath: ready || reduce ? "circle(72% at 50% 50%)" : "circle(0% at 50% 50%)" }}
-              transition={{ duration: 1.3, ease: EASE, delay: 0.25 }}
+              style={{ opacity: travel ? frameOpacity : 1, clipPath: "circle(72% at 50% 50%)" }}
             >
               <motion.div className="hero-photo-zoom" style={{ scale: zoom }}>
                 <motion.img
@@ -268,13 +278,17 @@ export default function Hero() {
                   alt="Portrait of Navneet Kishan Srinivasan"
                   width="400"
                   height="400"
-                  initial={{ scale: reduce ? 1 : 1.25 }}
-                  animate={{ scale: ready || reduce ? 1 : 1.25 }}
-                  transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
+                  // a plain fade, sharp throughout, under the particles as they finish landing
+                  initial={assemble ? { opacity: 0 } : false}
+                  animate={{ opacity: revealed ? 1 : 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
                 />
                 <PhotoPeek src={avatarPic} photo={profilePic} />
               </motion.div>
             </motion.div>
+            {assemble && (
+              <ParticlePortrait src={profilePic} start={lifting} onReveal={revealPhoto} />
+            )}
             {travel && (
               <>
                 <motion.div className="hero-photo-disc avatar-backdrop" style={{ opacity: discOpacity }} />

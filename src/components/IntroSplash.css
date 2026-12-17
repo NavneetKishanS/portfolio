@@ -1,3 +1,5 @@
+/* The splash: the nav bar's clear glass, the glowing disc and the title. On the
+   way out the disc rises away and the glass clears; nothing slides. */
 .intro-splash {
   position: fixed;
   inset: 0;
@@ -6,20 +8,49 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #050507;
   cursor: pointer;
 }
 
-/* glowing seam along the curtain's bottom edge, visible as it lifts */
-.intro-splash::after {
+.intro-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--glass-fill);
+  backdrop-filter: blur(6px) saturate(180%);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
+}
+
+/* the glow arc, held back so it frames the title rather than competing with it */
+.intro-disc {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* a soft specular highlight that sweeps across the glass */
+.intro-glass::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: #00bfff;
-  box-shadow: 0 0 18px 2px rgba(0, 191, 255, 0.7);
+  inset: -20%;
+  z-index: 11;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 52%,
+    transparent 60%
+  );
+  transform: translateX(-60%);
+  animation: intro-sheen 2.8s 0.3s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+@keyframes intro-sheen {
+  to {
+    transform: translateX(60%);
+  }
 }
 
 .intro-title {
@@ -29,19 +60,31 @@
   padding: 0 24px;
   text-align: center;
   font-family: var(--font-primary);
-  font-size: clamp(2.5rem, 2rem + 3vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #fff;
+  font-size: clamp(2.75rem, 2rem + 3.6vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  /* the glass is nearly clear, so a faint halo keeps the title readable */
+  text-shadow: 0 0 24px var(--color-bg);
 }
 
 .intro-line {
   display: block;
 }
 
+/* small, spaced capitals above the name */
+.intro-line.eyebrow {
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
 .intro-line.accent {
-  color: #00bfff;
+  color: var(--color-accent);
 }
 
 .intro-word {
@@ -51,4 +94,20 @@
 
 .intro-word:last-child {
   margin-right: 0;
+}
+
+.intro-progress {
+  display: block;
+  width: 120px;
+  height: 1px;
+  margin: 28px auto 0;
+  background: var(--glass-ring);
+  overflow: hidden;
+}
+
+.intro-progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
 }
