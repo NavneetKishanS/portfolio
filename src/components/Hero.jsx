@@ -40,6 +40,13 @@ function pageCentre(el) {
   }
   return { x, y };
 }
+// a no-break space before each bar, so a line never starts with one
+const BIO = [
+  "Applied AI/ML @ Siemens Healthineers",
+  "MSc Data Science @ FAU",
+  "Ex-Quant Dev @ Citibank",
+  "AI Researcher & Hackathon Builder",
+].join("\u00a0| ");
 const CV_URL = "https://github.com/NavneetKishanS/CV/blob/main/CV_Navneet_Sep_2026.pdf";
 const SOCIALS = [
   { href: "https://github.com/NavneetKishanS", icon: "github", label: "GitHub" },
@@ -218,8 +225,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.p className="hero-about" {...rise(4)}>
-            I'm doing my MSc in Data Science at FAU Erlangen-Nürnberg, where I work on machine
-            learning for medical imaging and on healthcare software that keeps people's data safe.
+            {BIO}
           </motion.p>
 
           <motion.ul className="hero-location" aria-label="Locations: Erlangen, Munich, Bengaluru" {...rise(5)}>

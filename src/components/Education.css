@@ -1,156 +1,25 @@
-/* === Education Section === */
+/* === Education Section: the entries are drawn by Timeline (see Timeline.css) === */
 .education-section {
-  padding: 60px 20px;
-  font-family: var(--font-primary);
-  border-radius: var(--radius-lg);
-  max-width: 1240px; /* ✅ Consistent width with all other sections */
+  max-width: 1240px; /* consistent width with the other sections */
   width: calc(100% - 2 * var(--gutter));
-  margin: 0 auto 60px auto;
-  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  margin: 0 auto 60px;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  font-family: var(--font-primary);
 }
 
-/* === Heading === */
-.education-section h2 {
+.education-section .section-title {
   text-align: center;
-  font-size: 2.25rem;
-  font-weight: 700;
-  margin-bottom: 60px;
-  color: var(--color-text);
-  transition: color 0.3s ease;
 }
 
-/* === Education Card === */
-.education-card {
-  display: flex;
-  align-items: flex-start;
-  background: var(--glass-fill);
-  backdrop-filter: blur(6px) saturate(180%);
-  -webkit-backdrop-filter: blur(6px) saturate(180%);
-  padding: 20px 24px;
-  border-radius: var(--radius-lg);
-  margin-bottom: 24px;
-  border: 1px solid var(--glass-ring);
-  box-shadow: var(--glass-shadow);
-  color: var(--color-text);
-  transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
-}
-
-/* Hover effect */
-.education-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-}
-
-/* === Logo === */
-.education-logo img {
-  width: 80px;
-  height: 80px;
-  border-radius: 14px;
-  margin-right: 24px;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  padding: 10px;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
-  object-fit: contain;
-  transition: background 0.3s ease;
-}
-
-/* === Content === */
-.education-details {
-  flex: 1;
-}
-
-/* Title */
-.education-degree {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
-
-/* Subtitle / Info line */
-.education-meta {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  margin-bottom: 8px;
-  transition: color 0.3s ease;
-}
-
-/* Description List */
-.education-description {
-  list-style-type: disc;
-  padding-left: 1.2rem;
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.5rem;
-  transition: color 0.3s ease;
-}
-
-/* === Responsive === */
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   .education-section {
-    padding: 48px 20px;
-  }
-}
-
-@media (max-width: 768px) {
-  .education-section {
-    padding: 40px 16px 24px;
     margin-bottom: 32px;
+    padding: 40px 4px 24px;
   }
 
-  .education-section h2 {
+  .education-section .section-title {
     font-size: 1.75rem;
-    margin-bottom: 28px;
-  }
-
-  .education-card {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: start;
-    padding: 16px;
-  }
-
-  .education-card:hover {
-    transform: none;
-  }
-
-  .education-logo {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
-  .education-details {
-    display: contents;
-  }
-
-  .education-degree,
-  .education-meta {
-    grid-column: 2;
-  }
-
-  .education-description {
-    grid-column: 1 / -1;
-    margin: 4px 0 0;
-  }
-
-  .education-logo img {
-    width: 52px;
-    height: 52px;
-    margin: 0;
-    padding: 7px;
-    border-radius: 12px;
-  }
-
-  .education-degree {
-    font-size: 1.05rem;
-    line-height: 1.35;
-  }
-
-  .education-meta,
-  .education-description {
-    font-size: 0.9rem;
+    margin-bottom: 32px;
   }
 }

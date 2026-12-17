@@ -1,0 +1,429 @@
+/* Shared timeline for Experience and Education, in the hero's editorial type:
+   mono labels with an accent hairline, Instrument Sans for reading, glass cards. */
+.timeline {
+  --rail: 172px; /* the date column, wide enough for one line of dates */
+  --gap: 36px; /* between the date column and the cards; the spine sits in it */
+  --font-read: "Instrument Sans", var(--font-primary);
+
+  position: relative;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* the spine */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: calc(var(--rail) + var(--gap) / 2);
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--color-border) 6%, var(--color-border) 94%, transparent);
+}
+
+.timeline-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+.timeline-entry + .timeline-entry {
+  margin-top: 28px;
+}
+
+/* === Date rail === */
+.timeline-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding-top: 29px; /* level with the card's title */
+  font-family: var(--font-read);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums; /* years line up from entry to entry */
+  text-align: right;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.timeline-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.timeline-now::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* === Spine dot === */
+.timeline-dot {
+  position: absolute;
+  top: 37px;
+  left: calc(var(--rail) + var(--gap) / 2);
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-accent);
+  background: var(--color-bg);
+  transform: translateX(-50%);
+}
+
+.is-current .timeline-dot {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-current .timeline-dot {
+    animation: timeline-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes timeline-pulse {
+  50% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+/* === Card: the same glass pane as the projects and contact cards === */
+.timeline-card {
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-ring);
+  background: var(--glass-fill);
+  backdrop-filter: blur(6px) saturate(180%);
+  -webkit-backdrop-filter: blur(6px) saturate(180%);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.3s ease;
+}
+
+.timeline-entry:hover .timeline-card {
+  border-color: var(--color-accent);
+}
+
+.timeline-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* A wide white tile, so word-mark logos (Siemens Healthineers) read as clearly
+   as square ones (Citi). The logo files are cropped close to their artwork. */
+.timeline-logo {
+  position: relative;
+  flex-shrink: 0;
+  width: 120px;
+  height: 68px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: #fff; /* logos are drawn for a white background */
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06), 0 6px 16px -8px rgba(17, 24, 39, 0.18);
+}
+
+/* a logo that is a solid block of colour fills its tile edge to edge */
+.timeline-logo.is-fill {
+  border-color: transparent;
+}
+
+.timeline-logo img {
+  position: absolute;
+  inset: 9px 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 18px);
+  object-fit: contain;
+}
+
+.timeline-logo.is-fill img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-theme="dark"] .timeline-logo {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px -10px rgba(0, 0, 0, 0.8);
+}
+
+.timeline-title {
+  margin: 0 0 6px;
+  font-family: var(--font-read);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  color: var(--color-text);
+}
+
+.timeline-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.timeline-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.timeline-place svg {
+  font-size: 0.8rem;
+}
+
+/* points: a short accent hairline instead of a bullet, as beside "Hey there" */
+.timeline-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--glass-ring);
+  list-style: none;
+}
+
+.timeline-points li {
+  position: relative;
+  padding-left: 22px;
+  font-family: var(--font-read);
+  max-width: 68ch; /* a comfortable line length */
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  opacity: 0.86;
+}
+
+.timeline-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 10px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+/* === One column: spine on the left, the date above each card === */
+@media (max-width: 900px) {
+  .timeline {
+    --rail: 0px;
+    --gap: 28px;
+    padding-left: 0;
+  }
+
+  .timeline::before {
+    left: 6px;
+  }
+
+  .timeline-entry {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: var(--gap);
+  }
+
+  .timeline-when {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 10px;
+    padding: 0 0 10px;
+    text-align: left;
+  }
+
+  .timeline-dot {
+    top: 5px;
+    left: 6px;
+  }
+
+  .timeline-card {
+    padding: 20px 18px;
+  }
+
+  /* the logo sits above the title, so the title keeps the full width */
+  .timeline-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .timeline-logo {
+    width: 108px;
+    height: 60px;
+    border-radius: 12px;
+  }
+
+  .timeline-title {
+    font-size: 1.15rem;
+  }
+
+  .timeline-org {
+    font-size: 1rem;
+  }
+
+  .timeline-points li {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+.timeline-dash {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* === Section heading: eyebrow, title, one-line note === */
+.timeline-header {
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.timeline-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* hairlines either side, as before "Hey there" in the hero */
+.timeline-eyebrow::before,
+.timeline-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+.timeline-header .section-title {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.timeline-note {
+  margin: 12px 0 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+/* === Tenure under the dates === */
+.timeline-length {
+  margin-top: -6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* === Emphasis inside points === */
+.timeline-points strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.timeline-points .timeline-label {
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* === Card refinements === */
+.timeline-card {
+  position: relative;
+  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+}
+
+/* a faint light along the top edge, like the nav bar's glass */
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9), transparent);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .timeline-card::before {
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+/* the current role is quietly marked with an accent edge */
+.is-current .timeline-card {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--glass-ring));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .timeline-entry:hover .timeline-card {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow), 0 18px 40px -24px rgba(10, 95, 196, 0.35);
+  }
+}
+
+.timeline-entry:hover .timeline-dot {
+  background: var(--color-accent);
+}
+
+.timeline-dot {
+  transition: background 0.3s ease;
+}
+
+@media (max-width: 900px) {
+  .timeline-header {
+    margin-bottom: 32px;
+  }
+
+  .timeline-note {
+    font-size: 1rem;
+  }
+
+  .timeline-length {
+    margin-top: 0;
+  }
+
+  .timeline-length::before {
+    content: "· ";
+  }
+}
