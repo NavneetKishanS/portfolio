@@ -9,7 +9,7 @@ const experienceData = [
       "Building data pipelines for analysis and preparation feeding ML model development",
       "Supporting ML models for business insight generation and VR simulations",
     ],
-    logo: process.env.PUBLIC_URL + "/logos/siemens-healthineers.png"
+    logo: process.env.PUBLIC_URL + "/logos/siemens-healthineers-mark.png"
   },
   {
     role: "Quantitative Developer Intern",
@@ -46,7 +46,7 @@ const experienceData = [
       "Led design of technical content and coding challenges for workshops and hackathons at ELTE",
       "Collaborated with mentors to deliver industry-aligned, up-to-date learning experiences",
     ],
-    logo: process.env.PUBLIC_URL + "/logos/GDG_logo.webp"
+    logo: process.env.PUBLIC_URL + "/logos/GDG_logo-mark.png"
   }
 ];
 

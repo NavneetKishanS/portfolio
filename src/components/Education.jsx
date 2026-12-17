@@ -1,41 +1,29 @@
 import React from "react";
-import { motion } from "framer-motion";
 import educationData from "../data/educationData";
+import Timeline, { TimelineHeader } from "./Timeline";
 import "./Education.css";
+
+const entries = educationData.map((edu) => {
+  // "2022 – 2025" or "2025 – present"
+  const [start, end = start] = edu.duration.split(/\s*[–-]\s*/);
+  return {
+    key: edu.degree,
+    title: edu.degree,
+    org: edu.institution,
+    location: edu.location,
+    start,
+    end,
+    logo: edu.logo,
+    logoFill: edu.logoFill,
+    points: edu.description,
+  };
+});
 
 export default function Education() {
   return (
     <section id="education" className="education-section">
-      <h2 className="section-title">
-        Education
-      </h2>
-      <div className="education-list">
-        {educationData.map((edu, index) => (
-          <motion.div
-            className="education-card"
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.1 }}
-          >
-            <div className="education-logo">
-              <img src={edu.logo} alt={`${edu.institution} logo`} />
-            </div>
-            <div className="education-details">
-              <h3 className="education-degree">{edu.degree}</h3>
-              <p className="education-meta">
-                <span>{edu.institution}</span> | <span>{edu.location}</span> | <span>{edu.duration}</span>
-              </p>
-              <ul className="education-description">
-                {edu.description.map((point, i) => (
-                  <li key={i}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <TimelineHeader eyebrow="Academic" title="Education" note="Data Science and Computer Science" />
+      <Timeline entries={entries} label="Education" />
     </section>
   );
 }

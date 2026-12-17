@@ -5,6 +5,7 @@ const educationData = [
     location: "Erlangen, Bavaria, Germany",
     duration: "2025 – present",
     logo: process.env.PUBLIC_URL + "/logos/fau_logo.jpg", // ✅ works locally + on GitHub Pages
+    logoFill: true, // the logo is a solid block, so it fills its tile
     description: [
       "Specialising in AI, ML and Medical Image Processing.",
     ]
