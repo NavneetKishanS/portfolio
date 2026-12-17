@@ -14,7 +14,7 @@ const VARIANTS = {
   right: { axis: "x", scaleAxis: "scaleX", enterPct: "-100%", restPct: "-50%" },
 };
 
-export default function GlowHorizon({ className, variant = "top" }) {
+export default function GlowHorizon({ className, variant = "top", exitDuration = 0.7 }) {
   const { axis, scaleAxis, enterPct, restPct } = VARIANTS[variant];
 
   return (
@@ -31,14 +31,20 @@ export default function GlowHorizon({ className, variant = "top" }) {
       exit={{
         [axis]: enterPct,
         opacity: 0,
-        transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1] },
+        transition: {
+          duration: exitDuration,
+          ease: [0.65, 0, 0.35, 1],
+          // fades late, so the disc is seen rising rather than vanishing
+          opacity: { duration: exitDuration * 0.5, delay: exitDuration * 0.5 },
+        },
       }}
       transition={{ duration: prefersReducedMotion ? 0 : DURATION, ease: EASE }}
     >
       <Arc variant={variant} color="#FFFFFF" size="132%" boxShadow="0px -4px 23px 0px #ffffffb5" delay={0.7} />
       <Arc variant={variant} color="#00bfff" size="120%" initialOffset="10%" blur={31} delay={0.35} />
       <Arc variant={variant} color="#007bff" size="124%" initialOffset="10%" blur={21} delay={0} />
-      <Arc variant={variant} color="#000" size="120%" initialOffset="10%" blur={51} delay={0} />
+      {/* the core takes the page colour, so on the clear glass only a glowing rim shows */}
+      <Arc variant={variant} color="var(--color-bg)" size="120%" initialOffset="10%" blur={51} delay={0} />
     </motion.div>
   );
 }

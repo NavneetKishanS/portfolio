@@ -1,31 +1,48 @@
 import { useEffect, useState } from "react";
 
-// Tiny shared flag so the page can hold its entrance animations until the intro
-// splash has started lifting. Without it the hero animates in behind the splash and
-// is already finished by the time anyone can see it.
+// Tiny shared flags so the page can time itself against the intro splash.
+// "lifting": the curtain has just started to rise (the title breaks into particles).
+// "done": the page may start its entrance animations. Without these the hero
+// animates in behind the splash and is already finished by the time anyone sees it.
 const reduce =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let done = reduce; // reduced motion: no splash, no waiting
-const subscribers = new Set();
-
-export function markIntroDone() {
-  if (done) return;
-  done = true;
-  subscribers.forEach((fn) => fn());
+function createFlag(initial) {
+  return { value: initial, subscribers: new Set() };
 }
 
-export function useIntroDone() {
-  const [isDone, setIsDone] = useState(done);
+const lifting = createFlag(reduce); // reduced motion: no splash, no waiting
+const done = createFlag(reduce);
+
+function raise(flag) {
+  if (flag.value) return;
+  flag.value = true;
+  flag.subscribers.forEach((fn) => fn());
+}
+
+function useFlag(flag) {
+  const [isSet, setIsSet] = useState(flag.value);
   useEffect(() => {
-    if (done) {
-      setIsDone(true);
+    if (flag.value) {
+      setIsSet(true);
       return undefined;
     }
-    const fn = () => setIsDone(true);
-    subscribers.add(fn);
-    return () => subscribers.delete(fn);
-  }, []);
-  return isDone;
+    const fn = () => setIsSet(true);
+    flag.subscribers.add(fn);
+    return () => flag.subscribers.delete(fn);
+  }, [flag]);
+  return isSet;
 }
+
+export function markIntroLifting() {
+  raise(lifting);
+}
+
+export function markIntroDone() {
+  raise(lifting);
+  raise(done);
+}
+
+export const useIntroLifting = () => useFlag(lifting);
+export const useIntroDone = () => useFlag(done);
